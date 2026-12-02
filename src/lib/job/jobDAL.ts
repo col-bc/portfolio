@@ -1,15 +1,17 @@
-import { prisma } from '@/lib/prisma';
+import { db } from '@/prisma/db';
 import { Job } from '@/prisma/generated/client';
 import { cache } from 'react';
 import 'server-only';
 
+/**
+ * Fetches all jobs ordered by their start date in descending order.
+ * @returns {Promise<Job[]>} a list of jobs
+ */
 export const getJobs = cache(async (): Promise<Job[]> => {
   try {
-    const jobs = await prisma.job.findMany({
-      orderBy: {
-        startDate: 'desc',
-      },
-    });
+    const jobs = await db.orm.public.Job.orderBy((job) =>
+      job.startDate.desc()
+    ).all();
 
     return jobs;
   } catch (error) {
@@ -18,13 +20,14 @@ export const getJobs = cache(async (): Promise<Job[]> => {
   }
 });
 
+/**
+ * Fetches a job by its unique ID.
+ * @param id the unique ID of the job to fetch
+ * @returns {Promise<Job | null>} the job if found, otherwise null
+ */
 export const getJobById = cache(async (id: string): Promise<Job | null> => {
   try {
-    const job = await prisma.job.findUnique({
-      where: {
-        id,
-      },
-    });
+    const job = await db.orm.public.Job.where({ id }).firstOrThrow();
 
     return job;
   } catch (error) {

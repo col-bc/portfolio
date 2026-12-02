@@ -1,4 +1,4 @@
-import { prisma } from '@/lib/prisma';
+import { db } from '@/prisma/db';
 import { LoginAttempt } from '@/prisma/generated/client';
 import { cache } from 'react';
 import 'server-only';
@@ -10,10 +10,9 @@ export const getAuthAttemptsForUser = cache(
     if (!currentUser) return [];
 
     try {
-      return await prisma.loginAttempt.findMany({
-        where: { userId: currentUser.id },
-        orderBy: { timestamp: 'desc' },
-      });
+      return await db.orm.public.LoginAttempt.where({ userId: currentUser.id })
+        .orderBy((i) => i.timestamp.desc())
+        .all();
     } catch (error) {
       console.warn('[LoginAttemptDAL] Failed to retrieve attempts:', error);
       return [];

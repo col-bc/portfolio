@@ -238,10 +238,10 @@ export default async function Page() {
         </div>
 
         <div className="flex w-full flex-col gap-8">
-          {projects.filter((project) => project.visible && project.featured)
+          {projects.filter((project) => project.featured)
             .length > 0 ? (
             projects
-              .filter((project) => project.visible && project.featured)
+              .filter((project) => project.featured)
               .map((project, index) => (
                 <ProjectCard
                   key={project.id}
@@ -284,7 +284,7 @@ export default async function Page() {
           </p>
         </div>
 
-        <div className="mt-4 grid grid-cols-1 gap-8 md:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 gap-6 md:grid-cols-2">
           <Card className="shadow">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">

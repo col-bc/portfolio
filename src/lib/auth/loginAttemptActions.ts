@@ -1,6 +1,6 @@
 'use server';
 
-import { prisma } from '@/lib/prisma';
+import { db } from '@/prisma/db';
 import { User } from '@/prisma/generated/client';
 import { UserAgentInterface } from '@/types';
 
@@ -16,14 +16,12 @@ export async function logAuthAttempt({
   userAgent: UserAgentInterface;
 }): Promise<void> {
   try {
-    await prisma.loginAttempt.create({
-      data: {
-        user: { connect: { id: user.id } },
-        email: user.username,
-        success,
-        ipAddress,
-        userAgent: JSON.stringify(userAgent),
-      },
+    await db.orm.public.LoginAttempt.create({
+      userId: user.id,
+      email: user.username,
+      success,
+      ipAddress,
+      userAgent: JSON.stringify(userAgent),
     });
   } catch (error) {
     console.warn('[LoginAttemptDAL] Failed to log attempt:', error);

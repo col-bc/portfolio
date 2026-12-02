@@ -1,9 +1,9 @@
 'use server';
 
+import { db } from '@/prisma/db';
 import { ActionState } from '@/types';
 import { revalidatePath } from 'next/cache';
 import { getCurrentUser } from '../auth/session';
-import { prisma } from '../prisma';
 import { saveProjectImage } from '../util/fileSystemService';
 import { getProject } from './projectDAL';
 
@@ -36,8 +36,11 @@ export async function createProject(formData: FormData) {
     const description = formData.get('description') as string;
     const tags = formData.get('tags') as string;
     const visible = formData.get('visible') === 'true';
-
+    const featured = formData.get('featured') === 'true';
+    const link = formData.get('link') as string;
+    const repository = formData.get('repository') as string;
     const imageFiles = formData.getAll('images') as File[];
+
     const validFiles = imageFiles.filter(
       (file) => file.size > 0 && file.name !== 'undefined'
     );
@@ -51,23 +54,28 @@ export async function createProject(formData: FormData) {
         altText: `${title} screenshot`,
       });
     }
-
-    const project = await prisma.project.create({
-      data: {
-        title,
-        description,
-        tags,
-        visible,
-        images: {
-          create: projectImagesDTO,
-        },
-      },
-      include: {
-        images: true,
-      },
+    const project = await db.orm.public.Project.create({
+      title,
+      description,
+      tags,
+      visible,
+      featured,
+      link,
+      repository,
     });
 
-    return { success: true, data: project };
+    if (projectImagesDTO.length > 0) {
+      await db.orm.public.ProjectImage.createAll(
+        projectImagesDTO.map((image) => ({
+          ...image,
+          projectId: project.id,
+        }))
+      );
+    }
+
+    const refreshedProject = await getProject(project.id);
+
+    return { success: true, data: refreshedProject };
   } catch (error) {
     console.warn('Failed to create project:', error);
     return { success: false, error: 'Failed to process project and images.' };
@@ -115,6 +123,11 @@ export async function updateProject(formData: FormData) {
       (file) => file.size > 0 && file.name !== 'undefined'
     );
 
+    // Delete images marked for deletion
+    for (const url of imagesToDelete) {
+      await db.orm.public.ProjectImage.where({ url }).delete();
+    }
+
     const newImagesDTO: CreateProjectImageDTO[] = [];
     for (const file of validFiles) {
       const savedUrl = await saveProjectImage(file);
@@ -134,29 +147,24 @@ export async function updateProject(formData: FormData) {
       repository: repository || null,
     };
 
-    const updatedProject = await prisma.project.update({
-      where: { id },
-      data: {
-        ...projectDTO,
-        images: {
-          // 1. Delete the images the user removed in the UI
-          deleteMany: {
-            id: { in: imagesToDelete },
-          },
-          // 2. Create and attach the newly uploaded images
-          create: newImagesDTO,
-        },
-      },
-      include: {
-        images: true,
-      },
+    await db.orm.public.Project.where({ id }).update({
+      ...projectDTO,
     });
+
+    for (const imageDTO of newImagesDTO) {
+      await db.orm.public.ProjectImage.create({
+        ...imageDTO,
+        projectId: id,
+      });
+    }
+
+    const refreshedProject = await getProject(id);
 
     revalidatePath('/auth/manage/projects');
     revalidatePath(`/auth/manage/projects/${id}`);
     revalidatePath('/');
 
-    return { success: true, data: updatedProject };
+    return { success: true, data: refreshedProject };
   } catch (error) {
     console.warn('Failed to update project:', error);
     return {
@@ -186,12 +194,12 @@ export async function deleteProject(
         type: 'NOT_FOUND',
       };
     }
-    await prisma.project.delete({
-      where: { id: projectId },
-      include: {
-        images: true,
-      },
-    });
+
+    await db.orm.public.Project.where({ id: projectId }).delete();
+    await db.orm.public.ProjectImage.where({ projectId }).delete();
+
+    revalidatePath('/');
+    revalidatePath('/auth/manage/projects');
     return { success: true, data: null };
   } catch (error) {
     console.warn('[ProjectActions] Failed to delete project:', error);
@@ -224,9 +232,11 @@ export async function deleteProjectImage(
         type: 'NOT_FOUND',
       };
     }
-    await prisma.projectImage.delete({
-      where: { id: imageId },
-    });
+    await db.orm.public.ProjectImage.where({ id: imageId }).delete();
+
+    revalidatePath(`/auth/manage/projects/${projectId}`);
+    revalidatePath('/auth/manage/projects');
+    revalidatePath('/');
     return { success: true, data: null };
   } catch (error) {
     console.warn('[ProjectActions] Failed to delete project image:', error);

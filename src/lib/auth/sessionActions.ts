@@ -1,6 +1,7 @@
 'use server';
 
 import { createPasswordHash, verifyPasswordHash } from '@/lib/util/crypto';
+import { db } from '@/prisma/db';
 import { User } from '@/prisma/generated/client';
 import { ActionState } from '@/types';
 import { cookies, headers } from 'next/headers';
@@ -8,19 +9,25 @@ import { redirect } from 'next/navigation';
 import * as OTPAuth from 'otpauth';
 import 'server-only';
 import { UAParser } from 'ua-parser-js';
-import { prisma } from '../prisma';
 import { getUser } from '../user/userDAL';
 import { issueJWT, verifyJWT, verifyTurnstileToken } from '../util/tokens';
 import { logAuthAttempt } from './loginAttemptActions';
 import type { AuthAttempt } from './session';
 
+/**
+ * Creates a new superuser if no users exist and the Turnstile token is valid.
+ * @param username the username of the superuser to create
+ * @param password the password for the superuser
+ * @param turnstileToken the Turnstile verification token
+ * @returns {Promise<{ success: boolean; user?: User }>} an object indicating the success of the superuser creation and the created user if successful
+ */
 export async function createSuperuser(
   username: string,
   password: string,
   turnstileToken: string
 ): Promise<{ success: boolean; user?: User }> {
-  const userCount = await prisma.user.count();
-  if (userCount > 0) {
+  const userCount = db.orm.public.User.count();
+  if ((userCount.column?.length ?? 0) > 0) {
     return { success: false };
   }
 
@@ -32,12 +39,10 @@ export async function createSuperuser(
   }
 
   const passwordHash = await createPasswordHash(password);
-  const user = await prisma.user.create({
-    data: {
-      username,
-      passwordHash,
-      enabled: true,
-    },
+  const user = await db.orm.public.User.create({
+    username,
+    passwordHash,
+    enabled: true,
   });
   return { success: true, user };
 }
@@ -76,73 +81,85 @@ export async function login(data: AuthAttempt): Promise<
     };
   }
 
-  // Authenticate the user credentials
-  const user = await prisma.user.findUnique({
-    where: { username: data.username },
-  });
-  if (!user) {
-    return {
-      success: false,
-      error: 'Invalid username or password.',
-      type: 'UNAUTHORIZED',
-    };
-  }
+  try {
+    // Authenticate the user credentials
+    const user = await db.orm.public.User.where({
+      username: data.username,
+    }).first();
+    if (!user) {
+      return {
+        success: false,
+        error: 'Invalid username or password.',
+        type: 'UNAUTHORIZED',
+      };
+    }
 
-  const validLogin = await verifyPasswordHash(user.passwordHash, data.password);
-  if (!user.enabled || !validLogin) {
-    return {
-      success: false,
-      error: 'Invalid username or password.',
-      type: 'UNAUTHORIZED',
-    };
-  }
+    const validLogin = await verifyPasswordHash(
+      user.passwordHash,
+      data.password
+    );
+    if (!user.enabled || !validLogin) {
+      return {
+        success: false,
+        error: 'Invalid username or password.',
+        type: 'UNAUTHORIZED',
+      };
+    }
 
-  const headerContent = await headers();
-  const rawUserAgent = headerContent.get('user-agent') || '';
-  const ipAddress = headerContent.get('x-forwarded-for') || '';
+    const headerContent = await headers();
+    const rawUserAgent = headerContent.get('user-agent') || '';
+    const ipAddress = headerContent.get('x-forwarded-for') || '';
 
-  const parser = new UAParser(rawUserAgent);
-  const parsedUA = parser.getResult();
+    const parser = new UAParser(rawUserAgent);
+    const parsedUA = parser.getResult();
 
-  await logAuthAttempt({
-    user,
-    success: true,
-    ipAddress: ipAddress,
-    userAgent: {
-      browser:
-        `${parsedUA.browser.name || 'Unknown'} ${parsedUA.browser.version || ''}`.trim(),
-      device: parsedUA.device.model || parsedUA.device.type || 'Desktop',
-      os: `${parsedUA.os.name || 'Unknown'} ${parsedUA.os.version || ''}`.trim(),
-    },
-  });
+    await logAuthAttempt({
+      user,
+      success: true,
+      ipAddress: ipAddress,
+      userAgent: {
+        browser:
+          `${parsedUA.browser.name || 'Unknown'} ${parsedUA.browser.version || ''}`.trim(),
+        device: parsedUA.device.model || parsedUA.device.type || 'Desktop',
+        os: `${parsedUA.os.name || 'Unknown'} ${parsedUA.os.version || ''}`.trim(),
+      },
+    });
 
-  if (user.twoFactorEnabled) {
-    // Issue JWT for the TOTP session
-    const jwt = await issueJWT(user, '3m');
-    (await cookies()).set('totp_session', jwt, {
+    if (user.twoFactorEnabled) {
+      // Issue JWT for the TOTP session
+      const jwt = await issueJWT(user, '3m');
+      (await cookies()).set('totp_session', jwt, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'strict',
+        path: '/',
+        maxAge: 60 * 3, // 3 minutes
+      });
+      return {
+        success: true,
+        data: {
+          twoFactorEnabled: true,
+        },
+      };
+    }
+    // Issue JWT for the authenticated admin session
+    const jwt = await issueJWT(user, '2h');
+    (await cookies()).set('admin_session', jwt, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'strict',
       path: '/',
-      maxAge: 60 * 3, // 3 minutes
+      maxAge: 60 * 60 * 2, // 2 hours
     });
+    return { success: true, data: { twoFactorEnabled: false } };
+  } catch (error) {
+    console.error('[SessionActions] Error during login:', error);
     return {
-      success: true,
-      data: {
-        twoFactorEnabled: true,
-      },
+      success: false,
+      error: 'An unexpected error occurred during login.',
+      type: 'SERVER_ERROR',
     };
   }
-  // Issue JWT for the authenticated admin session
-  const jwt = await issueJWT(user, '2h');
-  (await cookies()).set('admin_session', jwt, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'strict',
-    path: '/',
-    maxAge: 60 * 60 * 2, // 2 hours
-  });
-  return { success: true, data: { twoFactorEnabled: false } };
 }
 
 /**

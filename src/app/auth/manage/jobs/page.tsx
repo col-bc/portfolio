@@ -131,7 +131,7 @@ function JobItem({ job, last }: { job: Job; last: boolean }) {
           <AvatarFallback className="rounded-full bg-muted text-muted-foreground">
             {job.company
               .split(' ')
-              .map((word) => word[0])
+              .map((word: string) => word[0])
               .join('')
               .toUpperCase()}
           </AvatarFallback>

@@ -196,7 +196,7 @@ export default async function AboutPage() {
                       <AvatarFallback>
                         {job.company
                           .split(' ')
-                          .map((word) => word[0])
+                          .map((word: string) => word[0])
                           .join('')
                           .toUpperCase()}
                       </AvatarFallback>
@@ -230,11 +230,13 @@ export default async function AboutPage() {
                   </p>
                   <h6 className="mt-4 mb-2 font-semibold">Key Skills</h6>
                   <div className="flex flex-wrap items-center gap-2">
-                    {job.skills.split(',').map((skill, skillIndex) => (
-                      <Badge key={skillIndex} variant="secondary">
-                        {skill.trim()}
-                      </Badge>
-                    ))}
+                    {job.skills
+                      .split(',')
+                      .map((skill: string, skillIndex: number) => (
+                        <Badge key={skillIndex} variant="secondary">
+                          {skill.trim()}
+                        </Badge>
+                      ))}
                   </div>
                 </CardContent>
               </Card>

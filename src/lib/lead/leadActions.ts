@@ -1,11 +1,17 @@
 'use server';
 
+import { db } from '@/prisma/db';
 import { Lead } from '@/prisma/generated/browser';
 import { ActionState } from '@/types';
 import { getCurrentUser } from '../auth/session';
-import { prisma } from '../prisma';
 import { verifyTurnstileToken } from '../util/tokens';
 
+/**
+ * Creates a new lead in the database after verifying the Turnstile token.
+ * @param data the lead data to create
+ * @param tsToken the Turnstile token for verification
+ * @returns {Promise<ActionState<Lead>>} the result of the create operation
+ */
 export async function createLead(
   data: Omit<Lead, 'id' | 'createdAt' | 'updatedAt'>,
   tsToken: string
@@ -19,15 +25,13 @@ export async function createLead(
     };
   }
   try {
-    const lead = await prisma.lead.create({
-      data: {
-        name: data.name,
-        email: data.email,
-        phone: data.phone,
-        company: data.company || null,
-        subject: data.subject,
-        message: data.message,
-      },
+    const lead = await db.orm.public.Lead.create({
+      name: data.name,
+      email: data.email,
+      phone: data.phone,
+      company: data.company || null,
+      subject: data.subject,
+      message: data.message,
     });
     return { success: true, data: lead };
   } catch (error) {
@@ -40,6 +44,11 @@ export async function createLead(
   }
 }
 
+/**
+ * Deletes the specified lead from the database.
+ * @param leadId the unique ID of the lead to delete
+ * @returns {Promise<ActionState<null>>} the result of the delete operation
+ */
 export async function deleteLead(leadId: string): Promise<ActionState<null>> {
   const userStatus = await getCurrentUser();
   if (!userStatus) {
@@ -50,14 +59,8 @@ export async function deleteLead(leadId: string): Promise<ActionState<null>> {
     };
   }
   try {
-    const lead = await prisma.lead.delete({
-      where: {
-        id: leadId,
-      },
-    });
-    if (!lead) {
-      return { success: false, error: 'Lead not found', type: 'NOT_FOUND' };
-    }
+    await db.orm.public.Lead.where({ id: leadId }).delete();
+
     return { success: true, data: null };
   } catch (error) {
     console.warn('Error deleting lead:', error);
@@ -69,6 +72,12 @@ export async function deleteLead(leadId: string): Promise<ActionState<null>> {
   }
 }
 
+/**
+ * Updates the specified lead with the provided data.
+ * @param leadId the unique ID of the lead to update
+ * @param data the data to update for the lead
+ * @returns {Promise<ActionState<Lead>>} the result of the update operation
+ */
 export async function updateLead(
   leadId: string,
   data: { status?: string; notes?: string; subject?: string }
@@ -82,18 +91,17 @@ export async function updateLead(
     };
   }
   try {
-    const lead = await prisma.lead.update({
-      where: {
-        id: leadId,
-      },
-      data: {
-        status: data.status,
-        notes: data.notes,
-        subject: data.subject,
-      },
+    await db.orm.public.Lead.where({ id: leadId }).update({
+      status: data.status ?? undefined,
+      notes: data.notes ?? undefined,
+      subject: data.subject ?? undefined,
     });
 
-    return { success: true, data: lead };
+    const updatedLead = await db.orm.public.Lead.where({
+      id: leadId,
+    }).firstOrThrow();
+
+    return { success: true, data: updatedLead };
   } catch (error) {
     console.warn('Error updating lead:', error);
     return {

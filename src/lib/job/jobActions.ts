@@ -1,12 +1,17 @@
 'use server';
 
+import { db } from '@/prisma/db';
 import { Job } from '@/prisma/generated/client';
 import { ActionState } from '@/types';
 import 'server-only';
 import { getCurrentUser } from '../auth/session';
-import { prisma } from '../prisma';
 import { saveJobImage } from '../util/fileSystemService';
 
+/**
+ * Deletes a job by its unique ID.
+ * @param jobId the unique ID of the job to delete
+ * @returns {Promise<ActionState<void>>} the result of the delete action
+ */
 export async function deleteJob(jobId: string): Promise<ActionState<void>> {
   const userStatus = await getCurrentUser();
   if (!userStatus) {
@@ -18,18 +23,15 @@ export async function deleteJob(jobId: string): Promise<ActionState<void>> {
   }
 
   try {
-    const deletedJob = await prisma.job.delete({
-      where: {
-        id: jobId,
-      },
-    });
+    const deletedJob = await db.orm.public.Job.where({ id: jobId });
     if (!deletedJob) {
       return {
         success: false,
         error: 'Failed to delete job.',
-        type: 'SERVER_ERROR',
+        type: 'NOT_FOUND',
       };
     }
+    await deletedJob.delete();
     return {
       success: true,
       data: undefined,
@@ -44,6 +46,11 @@ export async function deleteJob(jobId: string): Promise<ActionState<void>> {
   }
 }
 
+/**
+ * Creates a new job with the provided form data.
+ * @param formData the form data containing job details
+ * @returns {Promise<ActionState<Job>>} the result of the create action
+ */
 export async function createJob(formData: FormData): Promise<ActionState<Job>> {
   const userStatus = await getCurrentUser();
   if (!userStatus) {
@@ -79,11 +86,9 @@ export async function createJob(formData: FormData): Promise<ActionState<Job>> {
   };
 
   try {
-    const newJob = await prisma.job.create({
-      data: {
-        ...jobData,
-        imageUrl: file ? await saveJobImage(file) : null,
-      },
+    const newJob = await db.orm.public.Job.create({
+      ...jobData,
+      imageUrl: file ? await saveJobImage(file) : null,
     });
 
     return {
@@ -100,6 +105,12 @@ export async function createJob(formData: FormData): Promise<ActionState<Job>> {
   }
 }
 
+/**
+ * Updates an existing job with the provided form data.
+ * @param jobId the unique ID of the job to update
+ * @param formData the form data containing updated job details
+ * @returns {Promise<ActionState<Job>>} the result of the update action
+ */
 export async function updateJob(
   jobId: string,
   formData: FormData
@@ -147,18 +158,17 @@ export async function updateJob(
       jobData.imageUrl = filePath;
     }
 
-    const updatedJob = await prisma.job.update({
-      where: {
-        id: jobId,
-      },
-      data: {
-        ...jobData,
-      },
+    await db.orm.public.Job.where({ id: jobId }).update({
+      ...jobData,
     });
+
+    const refreshedJob = await db.orm.public.Job.where({
+      id: jobId,
+    }).firstOrThrow();
 
     return {
       success: true,
-      data: updatedJob,
+      data: refreshedJob,
     };
   } catch (error) {
     console.warn('Error updating job:', error);

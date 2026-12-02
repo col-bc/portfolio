@@ -1,9 +1,9 @@
 'use server';
 
+import { db } from '@/prisma/db';
 import { ActionState } from '@/types';
 import 'server-only';
 import { getCurrentUser } from '../auth/session';
-import { prisma } from '../prisma';
 import { createPasswordHash, verifyPasswordHash } from '../util/crypto';
 import { verifyTurnstileToken } from '../util/tokens';
 
@@ -64,9 +64,8 @@ export async function changePassword(
   }
 
   const newPasswordHash = await createPasswordHash(newPassword);
-  const newUser = await prisma.user.update({
-    where: { id: user.id },
-    data: { passwordHash: newPasswordHash },
+  const newUser = await db.orm.public.User.where({ id: user.id }).update({
+    passwordHash: newPasswordHash,
   });
   if (newUser && newUser.passwordHash === newPasswordHash) {
     return { success: true, data: true };
@@ -79,6 +78,10 @@ export async function changePassword(
   }
 }
 
+/** Enables or disables two-factor authentication for the authenticated user
+ * @param enabled a boolean indicating whether to enable or disable two-factor authentication
+ * @returns {Promise<ActionState<boolean>>} an object indicating the success of the operation
+ */
 export async function setTwoFactorEnabled(
   enabled: boolean
 ): Promise<ActionState<boolean>> {
@@ -99,12 +102,9 @@ export async function setTwoFactorEnabled(
     ).join(',');
   }
 
-  await prisma.user.update({
-    where: { id: user.id },
-    data: {
-      twoFactorEnabled: enabled,
-      backupCodes: codes,
-    },
+  await db.orm.public.User.where({ id: user.id }).update({
+    twoFactorEnabled: enabled,
+    backupCodes: codes,
   });
 
   return { success: true, data: true };

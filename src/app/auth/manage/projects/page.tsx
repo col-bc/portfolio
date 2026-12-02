@@ -38,7 +38,11 @@ export default async function ProjectsPage() {
           </div>
         ) : (
           projects.map((project) => (
-            <ProjectCard key={project.id} project={project} showActions />
+            <ProjectCard
+              key={project.images[0]}
+              project={project}
+              showActions
+            />
           ))
         )}
       </div>
