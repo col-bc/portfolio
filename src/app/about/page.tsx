@@ -38,16 +38,18 @@ export default async function AboutPage() {
     <div className="flex flex-col items-start gap-10 px-4 py-8 md:gap-16 lg:gap-20">
       <section className="flex flex-col-reverse items-start justify-between gap-6 md:flex-row md:gap-8">
         <div className="flex flex-col gap-6 md:gap-8">
-          <Heading>About Me</Heading>
+          <h1 className="font-heading text-4xl font-black tracking-tight text-balance md:text-5xl">
+            About Me
+          </h1>
 
           <div className="flex flex-col gap-4">
-            <p className="text-base leading-relaxed">
+            <p className="text-base leading-loose text-pretty text-foreground">
               I&apos;m a software engineer with a passion for building scalable
               and efficient applications. With over 5 years of experience in the
               industry, I have a strong background in full-stack development,
               cloud computing, and AI integration.
             </p>
-            <p className="text-base leading-relaxed">
+            <p className="text-base leading-loose text-pretty text-foreground">
               I thrive in collaborative environments and enjoy working on
               projects that challenge me to learn new technologies and improve
               my skills. I am always eager to take on new challenges and
@@ -103,7 +105,7 @@ export default async function AboutPage() {
           </CardHeader>
 
           <CardContent className="flex flex-col">
-            <p className="text-base leading-relaxed text-foreground">
+            <p className="text-base leading-loose text-pretty text-foreground">
               I am currently pursuing a Bachelor of Science in Software
               Engineering at Kennesaw State University. My coursework has
               provided me with a strong foundation in software development
@@ -223,7 +225,9 @@ export default async function AboutPage() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm leading-relaxed">{job.description}</p>
+                  <p className="text-sm leading-loose text-pretty text-foreground">
+                    {job.description}
+                  </p>
                   <h6 className="mt-4 mb-2 font-semibold">Key Skills</h6>
                   <div className="flex flex-wrap items-center gap-2">
                     {job.skills.split(',').map((skill, skillIndex) => (

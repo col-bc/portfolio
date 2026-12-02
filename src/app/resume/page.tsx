@@ -2,7 +2,6 @@ import InteractiveResume from '@/components/interactiveResume';
 import ResumeViewer from '@/components/resumeViewer';
 import { Badge } from '@/components/ui/badge';
 import { Button, buttonVariants } from '@/components/ui/button';
-import { Heading } from '@/components/ui/heading';
 import { getJobs } from '@/lib/job/jobDAL';
 import { getResume } from '@/lib/resume/resumeDAL';
 import { Metadata } from 'next';
@@ -20,8 +19,10 @@ export default async function ResumePage() {
   return (
     <section className="flex flex-col gap-16 px-4 py-12 md:gap-20 lg:gap-24">
       <div className="flex flex-col gap-6 md:gap-8">
-        <Heading>Resume</Heading>
-        <p className="text-base leading-relaxed text-muted-foreground">
+        <h1 className="font-heading text-4xl font-black tracking-tight text-balance md:text-5xl">
+          Resume
+        </h1>
+        <p className="text-base leading-loose text-pretty text-muted-foreground">
           Review my traditional document below, or chat with my custom AI
           assistant to quickly find specific details about my engineering
           background, technical skills, and education.

@@ -51,7 +51,7 @@ export default function ProjectCard({
   return (
     <Card
       className={cn(
-        'flex w-full flex-col overflow-hidden p-0 shadow transition-all hover:shadow-md',
+        'flex w-full flex-col gap-0 overflow-hidden p-0 shadow transition-all hover:shadow-md',
         reverse ? 'lg:flex-row-reverse' : 'lg:flex-row'
       )}
     >
@@ -132,7 +132,9 @@ export default function ProjectCard({
         <div>
           <CardHeader className="p-6 pb-4 lg:p-8 lg:pb-4">
             <div className="items center flex justify-between">
-              <CardTitle>{project.title}</CardTitle>
+              <CardTitle className="text-2xl font-bold text-balance">
+                {project.title}
+              </CardTitle>
               {showActions && (
                 <div className="flex gap-2">
                   <Badge variant="secondary" className="h-8 w-8 font-medium">
@@ -161,7 +163,7 @@ export default function ProjectCard({
                 </div>
               )}
             </div>
-            <CardDescription className="mt-2 text-base leading-relaxed text-muted-foreground">
+            <CardDescription className="mt-2 text-base leading-loose text-pretty text-muted-foreground">
               {project.description}
             </CardDescription>
           </CardHeader>

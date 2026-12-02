@@ -1,7 +1,6 @@
 import CurrentTime from '@/components/currentTime';
 import ContactForm from '@/components/forms/contactForm';
 import { buttonVariants } from '@/components/ui/button';
-import { Heading } from '@/components/ui/heading';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import {
@@ -19,8 +18,10 @@ export default function ContactPage() {
   return (
     <section className="flex flex-col gap-16 px-4 py-12 md:gap-20 lg:gap-24">
       <div className="flex flex-col gap-6 md:gap-8">
-        <Heading>Get in Touch</Heading>
-        <p className="text-lg leading-relaxed text-muted-foreground">
+        <h1 className="font-heading text-4xl font-black tracking-tight text-balance md:text-5xl">
+          Get in Touch
+        </h1>
+        <p className="text-lg leading-loose text-pretty text-muted-foreground">
           Whether you&apos;re looking to collaborate on a new project or want to
           discuss an open role, I&apos;d love to connect. Fill out the form
           below and I&apos;ll be in touch shortly.

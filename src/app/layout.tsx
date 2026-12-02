@@ -1,4 +1,4 @@
-import { Fira_Code, IBM_Plex_Sans, Inter } from 'next/font/google';
+import { DM_Sans, Fira_Code, Sofia_Sans } from 'next/font/google';
 
 import Footer from '@/components/footer';
 import Navigation from '@/components/navigation';
@@ -9,12 +9,12 @@ import { GoogleAnalytics } from '@next/third-parties/google';
 import { Metadata } from 'next';
 import './globals.css';
 
-const ibmPlexSansHeading = IBM_Plex_Sans({
+const headingFont = Sofia_Sans({
   subsets: ['latin'],
   variable: '--font-heading',
 });
 
-const sansFont = Inter({ subsets: ['latin'], variable: '--font-sans' });
+const sansFont = DM_Sans({ subsets: ['latin'], variable: '--font-sans' });
 
 const monoFont = Fira_Code({
   subsets: ['latin'],
@@ -81,7 +81,7 @@ export default async function RootLayout({
       className={cn(
         monoFont.variable,
         sansFont.variable,
-        ibmPlexSansHeading.variable,
+        headingFont.variable,
         'antialiased',
         'font-mono',
         'font-sans',

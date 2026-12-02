@@ -81,11 +81,11 @@ export default function Navigation({ user }: { user: User | null }) {
           <div className="mr-auto flex max-w-80 flex-1 flex-col">
             <Link
               href="/"
-              className="font-heading text-3xl font-semibold tracking-tighter text-foreground transition-colors duration-200 hover:text-primary"
+              className="font-heading text-3xl font-medium tracking-tighter text-balance text-foreground transition-colors duration-200 hover:text-primary"
             >
               Colby Cooper
             </Link>
-            <span className="mb-2.5 text-sm text-muted-foreground">
+            <span className="mb-2.5 text-sm text-pretty text-muted-foreground">
               Technical Problem Solver & Software Developer
             </span>
           </div>

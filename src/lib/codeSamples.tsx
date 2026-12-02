@@ -15,7 +15,7 @@ export type CodeSample = {
 /**
  * A record object containing multiple code samples, each identified by a unique key. Each code sample includes a code snippet, programming language, title, file name, description, and an associated icon. This data structure allows for easy access and rendering of code examples within the portfolio website, showcasing the individual's coding skills and experience across different programming languages and projects.
  */
-const codeSamples: Record<string, CodeSample> = {
+const codeSampleContent: Record<string, CodeSample> = {
   sample1: {
     code: `
 /**
@@ -250,4 +250,4 @@ export async function encryptPayload(payload: unknown, hexKey: string): Promise<
   },
 };
 
-export default codeSamples;
+export default codeSampleContent;

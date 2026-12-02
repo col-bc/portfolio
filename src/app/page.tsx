@@ -1,4 +1,3 @@
-// import animatedWave from '@/assets/lottie-wave.json';
 import CodeSamples from '@/components/codeSamples';
 import ProjectCard from '@/components/projectCard';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -180,23 +179,15 @@ export default async function Page() {
   return (
     <div className="flex flex-col gap-16 px-4 py-12 md:gap-20 md:pb-20 lg:gap-24 lg:pb-24">
       {/* --- HERO --- */}
-      <section className="flex flex-col gap-6 text-sm leading-loose">
-        <div className="flex items-center justify-between">
-          <h1 className="font-heading text-4xl! font-bold tracking-tight md:text-5xl!">
-            Investigator Turned Software Engineer
-          </h1>
-          {/* <Lottie
-            src={animatedGlass}
-            autoplay
-            loop
-            className="hidden w-full max-w-32 sm:block"
-          /> */}
-        </div>
-        <h3 className="font-heading text-lg leading-relaxed font-medium tracking-tight text-foreground md:text-xl">
+      <section className="flex flex-col gap-8 text-sm leading-loose">
+        <h1 className="max-w-xl font-heading text-4xl leading-tight font-black tracking-tight text-balance md:text-5xl">
+          Investigator Turned Software Engineer
+        </h1>
+        <h3 className="font-heading text-lg leading-relaxed font-medium tracking-tight text-balance text-foreground md:text-xl">
           I am a technical problem-solver who treats every operational
           bottleneck, data discrepancy, and software bug like an investigation.
         </h3>
-        <p className="text-base leading-relaxed text-foreground">
+        <p className="text-base leading-loose text-pretty text-foreground">
           With over five years of experience managing and investigating
           systematic loss, corporate compliance and risk mitigation for Fortune
           50 retailers, I now translate those analytical skills into system
@@ -237,7 +228,7 @@ export default async function Page() {
       </section>
 
       {/* --- FEATURED PROJECTS --- */}
-      <section className="flex w-full min-w-0 flex-col items-start gap-6">
+      <section className="flex w-full min-w-0 flex-col items-start gap-8">
         <div className="flex flex-col gap-2">
           <Heading size="sub">Featured Projects</Heading>
           <p className="text-base leading-relaxed text-muted-foreground">
@@ -246,7 +237,7 @@ export default async function Page() {
           </p>
         </div>
 
-        <div className="mt-4 flex w-full flex-col gap-8">
+        <div className="flex w-full flex-col gap-8">
           {projects.filter((project) => project.visible && project.featured)
             .length > 0 ? (
             projects
@@ -265,7 +256,7 @@ export default async function Page() {
       </section>
 
       {/* --- CODE SAMPLES --- */}
-      <section className="flex w-full min-w-0 flex-col items-start gap-6">
+      <section className="flex w-full min-w-0 flex-col items-start gap-8">
         <div className="flex flex-col gap-2">
           <Heading size="sub">Code Samples</Heading>
           <p className="text-base leading-relaxed text-muted-foreground">
@@ -280,7 +271,7 @@ export default async function Page() {
       </section>
 
       {/* --- SKILLS OVERVIEW SECTION --- */}
-      <section className="flex flex-col gap-6">
+      <section className="flex flex-col gap-8">
         <div className="flex flex-col gap-2">
           <Heading size="sub">Skills Overview</Heading>
           <p className="text-base leading-relaxed text-muted-foreground">
@@ -293,7 +284,7 @@ export default async function Page() {
           </p>
         </div>
 
-        <div className="mt-4 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 gap-8 md:grid-cols-2">
           <Card className="shadow">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
