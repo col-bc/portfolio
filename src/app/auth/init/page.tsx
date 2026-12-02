@@ -5,6 +5,7 @@ import { permanentRedirect } from 'next/navigation';
 import { TbTools } from 'react-icons/tb';
 
 export default function InitPage() {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const page = (
     <section className="flex min-h-[75vh] flex-col items-center justify-center px-4 py-12">
       <div className="flex w-full max-w-md flex-col items-center gap-6">
@@ -32,6 +33,5 @@ export default function InitPage() {
       </div>
     </section>
   );
-
   return permanentRedirect('/auth/manage', 'replace');
 }

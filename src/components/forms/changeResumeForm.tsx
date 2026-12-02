@@ -56,12 +56,6 @@ export default function ChangeResumeForm() {
     }
   };
 
-  const clearFile = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setFile(null);
-    if (fileInputRef.current) fileInputRef.current.value = '';
-  };
-
   return (
     <form onSubmit={handleSubmit}>
       <Card className="w-full max-w-md shadow">

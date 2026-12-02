@@ -18,7 +18,6 @@ import { features } from './table-features';
 export function DataTable<TData extends RowData>({
   columns,
   data,
-  className,
 }: DataTableProps<TData> & { className?: string }) {
   const [sorting, setSorting] = React.useState<SortingState>([]);
 
