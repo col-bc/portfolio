@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { User } from '@/prisma/generated/client';
+import { Models } from '@/prisma/contract';
 import { cookies } from 'next/headers';
 import { cache } from 'react';
 import { getUser } from '../user/userDAL';
@@ -18,7 +18,7 @@ export interface AuthAttempt {
 
 /*** Retrieves the current authenticated user based on the session token in the cookies */
 export const getCurrentUser = cache(
-  async function getCurrentUser(): Promise<User | null> {
+  async function getCurrentUser(): Promise<Models.public_User | null> {
     const sessionToken = await getSessionToken();
     if (!sessionToken) {
       return null;
@@ -32,7 +32,7 @@ export const getCurrentUser = cache(
       return null;
     }
     const user = await getUser(userId);
-    return user;
+    return user as unknown as Models.public_User;
   }
 );
 

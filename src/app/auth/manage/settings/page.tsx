@@ -78,14 +78,27 @@ export default async function SecurityPage() {
 
         <div className="space-y-4" id="api-keys">
           <Heading size="sub">API Keys</Heading>
-          <ApiKeyWrapper keys={keyData} user={user!} />
+          <ApiKeyWrapper
+            keys={keyData.map((key) => {
+              const keyUser = { ...key.user, apikeys: [], loginAttempts: [] };
+              return {
+                ...key,
+                user: keyUser,
+                apirequests: key.apirequests.map((request) => ({
+                  ...request,
+                  apiKey: { ...key, user: keyUser, apirequests: [] },
+                })),
+              };
+            })}
+            user={user!}
+          />
         </div>
 
         <div className="space-y-4" id="login-activity">
           <Heading size="sub">Login Activity</Heading>
           <DataTable
             columns={columns}
-            data={loginAttempts}
+            data={loginAttempts as never}
             className="w-full"
           />
         </div>

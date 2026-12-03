@@ -38,7 +38,7 @@ export default async function LeadsPage() {
             </p>
           </div>
         ) : (
-          <DataTable data={leads} columns={leadColumns} />
+          <DataTable data={leads} columns={leadColumns as never} />
         )}
       </div>
     </React.Fragment>

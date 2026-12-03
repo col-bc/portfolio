@@ -28,7 +28,7 @@ import {
 } from '@/components/ui/carousel';
 import { ProjectWithImages } from '@/lib/project/projectDAL';
 import { cn } from '@/lib/utils';
-import { ProjectImage } from '@/prisma/generated/browser';
+import { Models } from '@/prisma/contract';
 import {
   Dialog,
   DialogClose,
@@ -71,44 +71,48 @@ export default function ProjectCard({
           >
             <CarouselContent className="h-full">
               {/* Light box */}
-              {project.images.map((image: ProjectImage, idx: number) => (
-                <CarouselItem
-                  key={`carousel-item-${idx}`}
-                  className="relative h-full w-full"
-                >
-                  <Dialog>
-                    <DialogTrigger className="group relative block h-full w-full cursor-zoom-in overflow-hidden border-none bg-transparent p-0 outline-none">
-                      <Image
-                        src={image.url}
-                        alt={image.altText || `${project.title} screenshot`}
-                        fill
-                        className="h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                        sizes="(max-width: 1024px) 100vw, 40vw"
-                      />
-                      <div className="absolute inset-0 bg-black/0 transition-colors group-hover:bg-black/5" />
-                    </DialogTrigger>
+              {project.images.map(
+                (image: Models.public_ProjectImage, idx: number) => (
+                  <CarouselItem
+                    key={`carousel-item-${idx}`}
+                    className="relative h-full w-full"
+                  >
+                    <Dialog>
+                      <DialogTrigger className="group relative block h-full w-full cursor-zoom-in overflow-hidden border-none bg-transparent p-0 outline-none">
+                        <Image
+                          src={image.url}
+                          alt={image.altText || `${project.title} screenshot`}
+                          fill
+                          className="h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                          sizes="(max-width: 1024px) 100vw, 40vw"
+                        />
+                        <div className="absolute inset-0 bg-black/0 transition-colors group-hover:bg-black/5" />
+                      </DialogTrigger>
 
-                    <DialogContent className="flex h-full max-h-screen! w-full! max-w-screen! items-center justify-center border-none bg-transparent p-0 shadow-none">
-                      <DialogTitle className="sr-only">
-                        {image.altText || `${project.title} screenshot`}
-                      </DialogTitle>
+                      <DialogContent className="flex h-full max-h-screen! w-full! max-w-screen! items-center justify-center border-none bg-transparent p-0 shadow-none">
+                        <DialogTitle className="sr-only">
+                          {image.altText || `${project.title} screenshot`}
+                        </DialogTitle>
 
-                      <DialogClose className="flex h-full w-full cursor-zoom-out items-center justify-center outline-none">
-                        <div className="relative flex h-[80vh] w-full items-center justify-center">
-                          <Image
-                            src={image.url}
-                            alt={image.altText || `${project.title} screenshot`}
-                            fill
-                            className="h-full w-full object-contain"
-                            sizes="100vw"
-                            quality={100}
-                          />
-                        </div>
-                      </DialogClose>
-                    </DialogContent>
-                  </Dialog>
-                </CarouselItem>
-              ))}
+                        <DialogClose className="flex h-full w-full cursor-zoom-out items-center justify-center outline-none">
+                          <div className="relative flex h-[80vh] w-full items-center justify-center">
+                            <Image
+                              src={image.url}
+                              alt={
+                                image.altText || `${project.title} screenshot`
+                              }
+                              fill
+                              className="h-full w-full object-contain"
+                              sizes="100vw"
+                              quality={100}
+                            />
+                          </div>
+                        </DialogClose>
+                      </DialogContent>
+                    </Dialog>
+                  </CarouselItem>
+                )
+              )}
             </CarouselContent>
 
             {project.images.length > 1 && (

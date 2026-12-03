@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { verifyOtp } from '@/lib/auth/sessionActions';
 import { setTwoFactorEnabled } from '@/lib/user/userActions';
-import { User } from '@/prisma/generated/client';
+import { Models } from '@/prisma/contract';
 import { QRCodeSVG } from 'qrcode.react';
 import React from 'react';
 import {
@@ -37,7 +37,7 @@ export default function TwoFactorForm({
   user,
   setupData,
 }: {
-  user: User;
+  user: Models.public_User;
   setupData: { uri: string; secret: string };
 }) {
   const [error, setError] = React.useState<string | null>(null);

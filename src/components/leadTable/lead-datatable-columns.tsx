@@ -1,7 +1,7 @@
 'use client';
 
 import { cn } from '@/lib/utils';
-import { type Lead } from '@/prisma/generated/client';
+import { Models } from '@/prisma/contract';
 import { createColumnHelper } from '@tanstack/react-table';
 import Link from 'next/link';
 import { TbArrowDown } from 'react-icons/tb';
@@ -9,7 +9,10 @@ import { DataTableFeatures } from '../table-features';
 import { Badge } from '../ui/badge';
 import { Button, buttonVariants } from '../ui/button';
 
-const columnHelper = createColumnHelper<DataTableFeatures, Lead>();
+const columnHelper = createColumnHelper<
+  DataTableFeatures,
+  Models.public_Lead
+>();
 
 const leadBadgeClasses = (status: string) => {
   const val = status.toLocaleLowerCase();

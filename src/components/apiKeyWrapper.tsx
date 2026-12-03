@@ -1,6 +1,6 @@
 'use client';
 
-import { APIKey, User } from '@/prisma/generated/client';
+import { Models } from '@/prisma/contract';
 import React from 'react';
 import { TbKey } from 'react-icons/tb';
 import { ApiKeyForm, ApiKeyList } from './forms/apiKeyForm';
@@ -12,11 +12,12 @@ export default function ApiKeyWrapper({
   keys,
   user,
 }: {
-  keys: APIKey[];
-  user: User;
+  keys: Models.public_APIKey[];
+  user: Models.public_User;
 }) {
   const [showCreateKeyDialog, setShowCreateKeyDialog] = React.useState(false);
-  const [currentKey, setCurrentKey] = React.useState<APIKey | null>(null);
+  const [currentKey, setCurrentKey] =
+    React.useState<Models.public_APIKey | null>(null);
 
   const handleCreateKey = () => {
     setCurrentKey(null);

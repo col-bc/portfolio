@@ -1,8 +1,8 @@
 'use server';
 
 import { createPasswordHash, verifyPasswordHash } from '@/lib/util/crypto';
+import { Models } from '@/prisma/contract';
 import { db } from '@/prisma/db';
-import { User } from '@/prisma/generated/client';
 import { ActionState } from '@/types';
 import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
@@ -19,13 +19,13 @@ import type { AuthAttempt } from './session';
  * @param username the username of the superuser to create
  * @param password the password for the superuser
  * @param turnstileToken the Turnstile verification token
- * @returns {Promise<{ success: boolean; user?: User }>} an object indicating the success of the superuser creation and the created user if successful
+ * @returns {Promise<{ success: boolean; user?: Models.public_User }>} an object indicating the success of the superuser creation and the created user if successful
  */
 export async function createSuperuser(
   username: string,
   password: string,
   turnstileToken: string
-): Promise<{ success: boolean; user?: User }> {
+): Promise<{ success: boolean; user?: Models.public_User }> {
   const userCount = db.orm.public.User.count();
   if ((userCount.column?.length ?? 0) > 0) {
     return { success: false };
@@ -44,7 +44,8 @@ export async function createSuperuser(
     passwordHash,
     enabled: true,
   });
-  return { success: true, user };
+
+  return { success: true, user: user as Models.public_User };
 }
 
 /**
@@ -114,7 +115,7 @@ export async function login(data: AuthAttempt): Promise<
     const parsedUA = parser.getResult();
 
     await logAuthAttempt({
-      user,
+      user: user as Models.public_User,
       success: true,
       ipAddress: ipAddress,
       userAgent: {
@@ -127,7 +128,7 @@ export async function login(data: AuthAttempt): Promise<
 
     if (user.twoFactorEnabled) {
       // Issue JWT for the TOTP session
-      const jwt = await issueJWT(user, '3m');
+      const jwt = await issueJWT(user as Models.public_User, '3m');
       (await cookies()).set('totp_session', jwt, {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
@@ -143,7 +144,7 @@ export async function login(data: AuthAttempt): Promise<
       };
     }
     // Issue JWT for the authenticated admin session
-    const jwt = await issueJWT(user, '2h');
+    const jwt = await issueJWT(user as Models.public_User, '2h');
     (await cookies()).set('admin_session', jwt, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',

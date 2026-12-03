@@ -1,7 +1,7 @@
 'use server';
 
+import { Models } from '@/prisma/contract';
 import { db } from '@/prisma/db';
-import { Job } from '@/prisma/generated/client';
 import { ActionState } from '@/types';
 import 'server-only';
 import { getCurrentUser } from '../auth/session';
@@ -49,9 +49,11 @@ export async function deleteJob(jobId: string): Promise<ActionState<void>> {
 /**
  * Creates a new job with the provided form data.
  * @param formData the form data containing job details
- * @returns {Promise<ActionState<Job>>} the result of the create action
+ * @returns {Promise<ActionState<Models.public_Job>>} the result of the create action
  */
-export async function createJob(formData: FormData): Promise<ActionState<Job>> {
+export async function createJob(
+  formData: FormData
+): Promise<ActionState<Models.public_Job>> {
   const userStatus = await getCurrentUser();
   if (!userStatus) {
     return {
@@ -109,12 +111,12 @@ export async function createJob(formData: FormData): Promise<ActionState<Job>> {
  * Updates an existing job with the provided form data.
  * @param jobId the unique ID of the job to update
  * @param formData the form data containing updated job details
- * @returns {Promise<ActionState<Job>>} the result of the update action
+ * @returns {Promise<ActionState<Models.public_Job>>} the result of the update action
  */
 export async function updateJob(
   jobId: string,
   formData: FormData
-): Promise<ActionState<Job>> {
+): Promise<ActionState<Models.public_Job>> {
   const userStatus = await getCurrentUser();
   if (!userStatus) {
     return {
@@ -136,7 +138,7 @@ export async function updateJob(
 
   const file = formData.get('file') as File | null;
 
-  const jobData: Partial<Job> = {
+  const jobData: Partial<Models.public_Job> = {
     title,
     company,
     location,

@@ -1,7 +1,7 @@
 'use client';
 
 import { createApiKey } from '@/lib/api/apiActions.';
-import { APIKey, User } from '@/prisma/generated/client';
+import { Models } from '@/prisma/contract';
 import { AlertFeedback } from '@/types';
 import Link from 'next/link';
 import React from 'react';
@@ -35,10 +35,10 @@ function ApiKeyForm({
   onOpenChange,
   user,
 }: {
-  apiKey: APIKey | null;
+  apiKey: Models.public_APIKey | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  user: User;
+  user: Models.public_User;
 }) {
   const [alert, setAlert] = React.useState<AlertFeedback | null>(null);
   const [keyId, setKeyId] = React.useState(apiKey?.id || '');
@@ -74,7 +74,7 @@ function ApiKeyForm({
       });
       return;
     }
-    const result = await createApiKey(user.id, { name });
+    const result = await createApiKey({ name });
     if (!result.success) {
       setAlert({
         type: 'ERROR',
@@ -193,8 +193,15 @@ function ApiKeyForm({
   );
 }
 
-function ApiKeyList({ keys, user }: { keys: APIKey[]; user: User }) {
-  const [selectedKey, setSelectedKey] = React.useState<APIKey | null>(null);
+function ApiKeyList({
+  keys,
+  user,
+}: {
+  keys: Models.public_APIKey[];
+  user: Models.public_User;
+}) {
+  const [selectedKey, setSelectedKey] =
+    React.useState<Models.public_APIKey | null>(null);
   return (
     <ul>
       {keys.map((apiKey) => (

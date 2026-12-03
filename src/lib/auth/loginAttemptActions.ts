@@ -1,7 +1,7 @@
 'use server';
 
+import { Models } from '@/prisma/contract';
 import { db } from '@/prisma/db';
-import { User } from '@/prisma/generated/client';
 import { UserAgentInterface } from '@/types';
 
 export async function logAuthAttempt({
@@ -10,7 +10,7 @@ export async function logAuthAttempt({
   ipAddress,
   userAgent,
 }: {
-  user: User;
+  user: Models.public_User;
   success: boolean;
   ipAddress: string;
   userAgent: UserAgentInterface;

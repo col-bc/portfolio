@@ -2,7 +2,7 @@
 
 import { createJob, deleteJob, updateJob } from '@/lib/job/jobActions';
 import { formatTimestamp } from '@/lib/util/formats';
-import { Job } from '@/prisma/generated/client';
+import { Models } from '@/prisma/contract';
 import { AlertFeedback } from '@/types';
 import { cn } from 'cn';
 import Image from 'next/image';
@@ -41,7 +41,7 @@ import { Switch } from '../ui/switch';
 import { Textarea } from '../ui/textarea';
 import { toast } from '../ui/toast';
 
-export default function JobForm({ job }: { job: Job | null }) {
+export default function JobForm({ job }: { job: Models.public_Job | null }) {
   const router = useRouter();
   const isEditMode = !!job;
 

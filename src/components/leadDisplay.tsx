@@ -1,7 +1,7 @@
 'use client';
 
 import { deleteLead, updateLead } from '@/lib/lead/leadActions';
-import { Lead } from '@/prisma/generated/client';
+import { Models } from '@/prisma/contract';
 import { AlertFeedback } from '@/types';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -47,7 +47,7 @@ import {
 } from './ui/select';
 import { toast } from './ui/toast';
 
-export default function LeadDisplay({ lead }: { lead: Lead }) {
+export default function LeadDisplay({ lead }: { lead: Models.public_Lead }) {
   const router = useRouter();
 
   const [alert, setAlert] = useState<AlertFeedback | null>(null);
@@ -147,7 +147,7 @@ export default function LeadDisplay({ lead }: { lead: Lead }) {
                 <AvatarFallback className="text-xl">
                   {lead.name
                     .split(' ')
-                    .map((n) => n[0])
+                    .map((n: string) => n[0])
                     .join('')}
                 </AvatarFallback>
               </Avatar>

@@ -77,7 +77,7 @@ export default async function ManagePage() {
             </Button>
           </Link>
         </div>
-        <DataTable columns={leadColumns} data={data.leads} />
+        <DataTable columns={leadColumns as never} data={data.leads} />
       </div>
     </div>
   );

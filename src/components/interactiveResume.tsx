@@ -21,7 +21,7 @@ import {
   MessageScrollerViewport,
 } from '@/components/ui/message-scroller';
 import { timeSinceTimestamp } from '@/lib/util/formats';
-import { Job } from '@/prisma/generated/client';
+import { Models } from '@/prisma/contract';
 import { Message as ChatMessage } from '@/types';
 import { useChat } from '@ai-sdk/react';
 import React from 'react';
@@ -42,7 +42,7 @@ interface InteractiveResumeHandle {
 }
 
 interface InteractiveResumeProps {
-  jobs: Job[];
+  jobs: Models.public_Job[];
   resumeFile: File | null;
 }
 

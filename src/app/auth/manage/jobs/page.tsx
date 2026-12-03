@@ -12,7 +12,7 @@ import {
 import { Heading } from '@/components/ui/heading';
 import { getJobs } from '@/lib/job/jobDAL';
 import { formatDate } from '@/lib/util/formats';
-import { Job } from '@/prisma/generated/client';
+import { Models } from '@/prisma/contract';
 import { cn } from 'cn';
 import { Metadata } from 'next';
 import Link from 'next/link';
@@ -110,7 +110,7 @@ export default async function ManageJobsPage() {
   );
 }
 
-function JobItem({ job, last }: { job: Job; last: boolean }) {
+function JobItem({ job, last }: { job: Models.public_Job; last: boolean }) {
   return (
     <Link
       href={`/auth/manage/jobs/${job.id}`}

@@ -1,13 +1,13 @@
+import { Models } from '@/prisma/contract';
 import { db } from '@/prisma/db';
-import { Project, ProjectImage } from '@/prisma/generated/client';
 import { cache } from 'react';
 import 'server-only';
 
-export interface ProjectWithImages extends Project {
+export type ProjectWithImages = {
   id: string;
   featured: unknown;
-  images: ProjectImage[];
-}
+  images: Models.public_ProjectImage[];
+} & Models.public_Project;
 
 export const getProjects = cache(async (): Promise<ProjectWithImages[]> => {
   try {
@@ -27,7 +27,7 @@ export const getProject = cache(
         .include('images')
         .firstOrThrow();
 
-      return project;
+      return project as unknown as ProjectWithImages;
     } catch (error) {
       console.error('Error fetching project:', error);
       throw error;

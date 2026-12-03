@@ -1,4 +1,4 @@
-import type { User } from '@/prisma/generated/client';
+import { Models } from '@/prisma/contract';
 import { ActionState } from '@/types';
 import { SignJWT, jwtVerify, type JWTPayload } from 'jose';
 import 'server-only';
@@ -47,7 +47,10 @@ const verifyTurnstileToken = async (token: string): Promise<boolean> => {
  * @param duration the duration for which the JWT is valid (e.g., "2h" for 2 hours)
  * @returns the signed JWT token
  */
-const issueJWT = async (user: User, duration: string): Promise<string> => {
+const issueJWT = async (
+  user: Models.public_User,
+  duration: string
+): Promise<string> => {
   const sessionSecret = process.env.SESSION_SECRET;
   if (!sessionSecret) {
     throw new Error('JWT secret is not defined');

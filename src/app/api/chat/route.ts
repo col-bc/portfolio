@@ -1,5 +1,5 @@
 import { getJobs } from '@/lib/job/jobDAL';
-import { Job } from '@/prisma/generated/client';
+import { Models } from '@/prisma/contract';
 import {
   convertToModelMessages,
   createUIMessageStreamResponse,
@@ -48,7 +48,7 @@ export async function POST(req: Request) {
 }
 
 async function buildMessageContext() {
-  const jobs: Job[] = await getJobs();
+  const jobs: Models.public_Job[] = await getJobs();
 
   return `
   ${SYSTEM_PROMPT}

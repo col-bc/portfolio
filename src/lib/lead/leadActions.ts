@@ -1,7 +1,7 @@
 'use server';
 
+import { Models } from '@/prisma/contract';
 import { db } from '@/prisma/db';
-import { Lead } from '@/prisma/generated/browser';
 import { ActionState } from '@/types';
 import { getCurrentUser } from '../auth/session';
 import { verifyTurnstileToken } from '../util/tokens';
@@ -10,12 +10,12 @@ import { verifyTurnstileToken } from '../util/tokens';
  * Creates a new lead in the database after verifying the Turnstile token.
  * @param data the lead data to create
  * @param tsToken the Turnstile token for verification
- * @returns {Promise<ActionState<Lead>>} the result of the create operation
+ * @returns {Promise<ActionState<Models.public_Lead>>} the result of the create operation
  */
 export async function createLead(
-  data: Omit<Lead, 'id' | 'createdAt' | 'updatedAt'>,
+  data: Omit<Models.public_Lead, 'id' | 'createdAt' | 'updatedAt'>,
   tsToken: string
-): Promise<ActionState<Lead>> {
+): Promise<ActionState<Models.public_Lead>> {
   const status = await verifyTurnstileToken(tsToken);
   if (!status) {
     return {
@@ -76,12 +76,12 @@ export async function deleteLead(leadId: string): Promise<ActionState<null>> {
  * Updates the specified lead with the provided data.
  * @param leadId the unique ID of the lead to update
  * @param data the data to update for the lead
- * @returns {Promise<ActionState<Lead>>} the result of the update operation
+ * @returns {Promise<ActionState<Models.public_Lead>>} the result of the update operation
  */
 export async function updateLead(
   leadId: string,
   data: { status?: string; notes?: string; subject?: string }
-): Promise<ActionState<Lead>> {
+): Promise<ActionState<Models.public_Lead>> {
   const userStatus = await getCurrentUser();
   if (!userStatus) {
     return {

@@ -7,7 +7,7 @@ import {
 } from '@/lib/project/projectActions';
 import { ProjectWithImages } from '@/lib/project/projectDAL';
 import { formatTimestamp } from '@/lib/util/formats';
-import { ProjectImage } from '@/prisma/generated/client';
+import { Models } from '@/prisma/contract';
 import { AlertFeedback } from '@/types';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
@@ -77,9 +77,9 @@ export default function ProjectForm({
     project?.featured ?? false
   );
   const [imageFiles, setImageFiles] = React.useState<ImagePreview[]>([]);
-  const [existingImages, setExistingImages] = React.useState<ProjectImage[]>(
-    (project?.images as ProjectImage[] | undefined) ?? []
-  );
+  const [existingImages, setExistingImages] = React.useState<
+    Models.public_ProjectImage[]
+  >((project?.images as Models.public_ProjectImage[] | undefined) ?? []);
   const [imagesToDelete, setImagesToDelete] = React.useState<string[]>([]);
   const [showDeleteConfirm, setShowDeleteConfirm] = React.useState(false);
 
@@ -305,7 +305,7 @@ export default function ProjectForm({
       <Field>
         <FieldLabel htmlFor="project-images">Images</FieldLabel>
 
-        {existingImages.map((img: ProjectImage) => (
+        {existingImages.map((img: Models.public_ProjectImage) => (
           <Attachment className="w-full p-4!" key={img.id}>
             <AttachmentMedia>
               <Image

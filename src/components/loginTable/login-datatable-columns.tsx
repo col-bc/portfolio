@@ -1,7 +1,7 @@
 'use client';
 
 import { cn } from '@/lib/utils';
-import { type LoginAttempt } from '@/prisma/generated/client';
+import { Models } from '@/prisma/contract';
 import { createColumnHelper } from '@tanstack/react-table';
 import {
   TbArrowDown,
@@ -16,7 +16,10 @@ import { type DataTableFeatures } from '../table-features';
 import { Badge } from '../ui/badge';
 import { Button } from '../ui/button';
 
-const columnHelper = createColumnHelper<DataTableFeatures, LoginAttempt>();
+const columnHelper = createColumnHelper<
+  DataTableFeatures,
+  Models.public_LoginAttempt
+>();
 
 export const columns = columnHelper.columns([
   columnHelper.accessor('timestamp', {

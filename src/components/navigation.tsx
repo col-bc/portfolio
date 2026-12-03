@@ -1,7 +1,7 @@
 'use client';
 
 import { cn } from '@/lib/utils';
-import { User } from '@/prisma/generated/client';
+import { Models } from '@/prisma/contract';
 import { AnimatePresence, motion } from 'framer-motion';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -71,7 +71,11 @@ function LinkList({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-export default function Navigation({ user }: { user: User | null }) {
+export default function Navigation({
+  user,
+}: {
+  user: Models.public_User | null;
+}) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
