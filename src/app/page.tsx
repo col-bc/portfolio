@@ -183,11 +183,11 @@ export default async function Page() {
         <h1 className="max-w-xl font-heading text-4xl leading-tight font-black tracking-tight text-balance md:text-5xl">
           Investigator Turned Software Engineer
         </h1>
-        <h3 className="font-heading text-lg leading-relaxed font-medium tracking-tight text-balance text-foreground md:text-xl">
+        <h3 className="max-w-2xl font-heading text-lg leading-relaxed tracking-tight text-balance text-foreground md:text-xl">
           I am a technical problem-solver who treats every operational
           bottleneck, data discrepancy, and software bug like an investigation.
         </h3>
-        <p className="text-base leading-loose text-pretty text-foreground">
+        <p className="max-w-2xl text-base leading-loose text-pretty text-foreground">
           With over five years of experience managing and investigating
           systematic loss, corporate compliance and risk mitigation for Fortune
           50 retailers, I now translate those analytical skills into system
@@ -226,7 +226,6 @@ export default async function Page() {
           </Link>
         </div>
       </section>
-
       {/* --- FEATURED PROJECTS --- */}
       <section className="flex w-full min-w-0 flex-col items-start gap-8">
         <div className="flex flex-col gap-2">
@@ -238,8 +237,7 @@ export default async function Page() {
         </div>
 
         <div className="flex w-full flex-col gap-8">
-          {projects.filter((project) => project.featured)
-            .length > 0 ? (
+          {projects.filter((project) => project.featured).length > 0 ? (
             projects
               .filter((project) => project.featured)
               .map((project, index) => (
