@@ -30,7 +30,7 @@ export default function ContactPage() {
 
       <div className="mb-8 grid w-full grid-cols-1 gap-8 md:grid-cols-2">
         <ContactForm />
-        <div className="flex h-full w-full flex-col justify-center space-y-8 rounded-xl bg-muted/50 p-8 lg:p-12">
+        <div className="flex h-full w-full flex-col justify-center space-y-8 rounded-xl bg-muted p-8 lg:p-12">
           <div>
             <h3 className="font-heading text-xl font-semibold">
               Direct Contact

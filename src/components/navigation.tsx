@@ -79,8 +79,8 @@ export default function Navigation({
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="relative">
-      <header className="bg-background">
+    <div className="relative bg-card">
+      <header className="">
         <div className="container mx-auto flex max-w-5xl gap-2.5 px-4 py-2.5">
           <div className="mr-auto flex max-w-80 flex-1 flex-col">
             <Link
@@ -98,25 +98,29 @@ export default function Navigation({
               href="https://github.com/col-bc"
               target="_blank"
               rel="noopener noreferrer"
-              className={buttonVariants({ variant: 'secondary', size: 'xs' })}
+              className={buttonVariants({
+                variant: 'secondary',
+                size: 'icon-sm',
+              })}
             >
               <TbBrandGithub />
-              Github
             </Link>
             <Link
               href="https://www.linkedin.com/in/colbycooper/"
               target="_blank"
               rel="noopener noreferrer"
-              className={buttonVariants({ variant: 'secondary', size: 'xs' })}
+              className={buttonVariants({
+                variant: 'secondary',
+                size: 'icon-sm',
+              })}
             >
               <TbBrandLinkedin />
-              LinkedIn
             </Link>
           </div>
         </div>
       </header>
 
-      <div className="w-full border-y border-muted">
+      <div className="w-full border-y border-muted shadow">
         <nav className="container mx-auto flex max-w-5xl items-center justify-between px-4 py-1.5">
           {/* Desktop Links */}
           <div className="hidden flex-1 gap-2 md:flex">

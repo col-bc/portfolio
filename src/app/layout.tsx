@@ -1,5 +1,3 @@
-import { DM_Sans, Fira_Code, Sofia_Sans } from 'next/font/google';
-
 import Footer from '@/components/footer';
 import Navigation from '@/components/navigation';
 import { ThemeProvider } from '@/components/theme-provider';
@@ -7,6 +5,7 @@ import { getCurrentUser } from '@/lib/auth/session';
 import { cn } from '@/lib/utils';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { Metadata } from 'next';
+import { DM_Mono, DM_Sans, Sofia_Sans } from 'next/font/google';
 import './globals.css';
 
 const headingFont = Sofia_Sans({
@@ -16,9 +15,10 @@ const headingFont = Sofia_Sans({
 
 const sansFont = DM_Sans({ subsets: ['latin'], variable: '--font-sans' });
 
-const monoFont = Fira_Code({
+const monoFont = DM_Mono({
   subsets: ['latin'],
   variable: '--font-mono',
+  weight: ['400'],
 });
 
 export const metadata: Metadata = {
@@ -91,7 +91,7 @@ export default async function RootLayout({
       <body>
         <GoogleAnalytics gaId="G-CBL0YRB69Y" />
         <ThemeProvider>
-          <main className="flex min-h-screen max-w-screen flex-col overflow-x-clip bg-background font-sans text-foreground">
+          <main className="flex min-h-screen max-w-screen flex-col overflow-x-clip bg-mist-50 font-sans text-foreground dark:bg-mist-950">
             <Navigation user={user} />
 
             <div className="container mx-auto flex max-w-5xl flex-1 flex-col">
