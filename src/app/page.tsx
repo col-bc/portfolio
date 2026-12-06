@@ -234,6 +234,7 @@ export default async function Page() {
           </Link>
         </div>
       </section>
+
       {/* --- FEATURED PROJECTS --- */}
       <section className="flex w-full min-w-0 flex-col items-start gap-8">
         <div className="flex flex-col gap-2">

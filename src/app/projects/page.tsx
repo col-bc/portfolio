@@ -1,6 +1,10 @@
 import ProjectCard from '@/components/projectCard';
+import { buttonVariants } from '@/components/ui/button';
 import { getProjects } from '@/lib/project/projectDAL';
+import { cn } from '@/lib/utils';
 import { Metadata } from 'next';
+import Link from 'next/link';
+import { TbMessages } from 'react-icons/tb';
 
 export const metadata: Metadata = {
   title: 'Projects',
@@ -33,6 +37,29 @@ export default async function ProjectsPage() {
             />
           )
       )}
+
+      <div className="w-full space-y-4 rounded-lg bg-muted p-8 text-center">
+        <h3 className="text-lg font-bold">Got an idea for a project?</h3>
+        <p className="mx-auto max-w-xl text-base text-muted-foreground">
+          If you have an idea for a project or want to collaborate, feel free to
+          reach out. I&apos;m always open to new opportunities and exciting
+          challenges. Contact me to discuss your ideas and potential
+          collaborations.
+        </p>
+        <Link
+          href="/contact"
+          className={cn(
+            buttonVariants({
+              className: 'px-6',
+              size: 'lg',
+              variant: 'outline',
+            })
+          )}
+        >
+          <TbMessages />
+          Let&apos;s Talk
+        </Link>
+      </div>
     </section>
   );
 }

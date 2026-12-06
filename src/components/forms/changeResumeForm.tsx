@@ -2,10 +2,11 @@
 
 import { changeResume } from '@/lib/resume/resumeActions';
 import { AlertFeedback } from '@/types';
+import { IconAlertCircleFilled } from '@tabler/icons-react';
 import { useRouter } from 'next/navigation';
 import React, { useRef, useState } from 'react';
 import { TbDeviceFloppy, TbFile, TbUpload, TbX } from 'react-icons/tb';
-import { Alert, AlertDescription, AlertIcon, AlertTitle } from '../ui/alert';
+import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
 import { Button } from '../ui/button';
 import {
   Card,
@@ -14,12 +15,7 @@ import {
   CardHeader,
   CardTitle,
 } from '../ui/card';
-import {
-  Field,
-  FieldContent,
-  FieldLabel,
-  FieldRequiredIndicator,
-} from '../ui/field';
+import { Field, FieldContent, FieldLabel } from '../ui/field';
 import { toast } from '../ui/toast';
 
 export default function ChangeResumeForm() {
@@ -65,15 +61,13 @@ export default function ChangeResumeForm() {
         <CardContent>
           {alert && (
             <Alert>
-              <AlertIcon type={alert.type} />
+              <IconAlertCircleFilled type={alert.type} />
               <AlertTitle>{alert.title}</AlertTitle>
               <AlertDescription>{alert.message}</AlertDescription>
             </Alert>
           )}
           <Field>
-            <FieldLabel>
-              Document File <FieldRequiredIndicator />
-            </FieldLabel>
+            <FieldLabel>Document File</FieldLabel>
             <FieldContent>
               <FileUploadDropzone file={file} setFile={setFile} />
             </FieldContent>

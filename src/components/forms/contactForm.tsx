@@ -7,7 +7,7 @@ import React from 'react';
 import { TbExclamationCircle, TbMessageCheck, TbSend2 } from 'react-icons/tb';
 import { Alert } from '../ui/alert';
 import { Button } from '../ui/button';
-import { Field, FieldLabel, FieldRequiredIndicator } from '../ui/field';
+import { Field, FieldLabel } from '../ui/field';
 import { Input } from '../ui/input';
 import {
   Select,
@@ -117,9 +117,7 @@ export default function ContactForm() {
           )}
 
           <Field>
-            <FieldLabel htmlFor="name">
-              Full Name <FieldRequiredIndicator />
-            </FieldLabel>
+            <FieldLabel htmlFor="name">Full Name</FieldLabel>
             <Input
               id="name"
               type="text"

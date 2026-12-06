@@ -3,12 +3,13 @@
 import { createLead } from '@/lib/lead/leadActions';
 import { AlertFeedback } from '@/types';
 import { Turnstile, TurnstileInstance } from '@marsidev/react-turnstile';
+import { IconAlertCircleFilled } from '@tabler/icons-react';
 import { useRouter } from 'next/navigation';
 import React from 'react';
 import { TbDeviceFloppy } from 'react-icons/tb';
-import { Alert, AlertDescription, AlertIcon, AlertTitle } from '../ui/alert';
+import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
 import { Button } from '../ui/button';
-import { Field, FieldLabel, FieldRequiredIndicator } from '../ui/field';
+import { Field, FieldLabel } from '../ui/field';
 import { Input } from '../ui/input';
 import {
   Select,
@@ -90,7 +91,7 @@ export default function CreateLeadForm() {
     >
       {alert && (
         <Alert>
-          <AlertIcon type={alert.type} />
+          <IconAlertCircleFilled type={alert.type} />
           <AlertTitle>{alert.title}</AlertTitle>
           <AlertDescription>{alert.message}</AlertDescription>
         </Alert>
@@ -107,9 +108,7 @@ export default function CreateLeadForm() {
       </Field>
 
       <Field>
-        <FieldLabel htmlFor="contactName">
-          Contact Name <FieldRequiredIndicator />
-        </FieldLabel>
+        <FieldLabel htmlFor="contactName">Contact Name</FieldLabel>
         <Input
           id="contactName"
           type="text"
@@ -121,10 +120,7 @@ export default function CreateLeadForm() {
       </Field>
 
       <Field>
-        <FieldLabel htmlFor="contactEmail">
-          Contact Email
-          <FieldRequiredIndicator />
-        </FieldLabel>
+        <FieldLabel htmlFor="contactEmail">Contact Email</FieldLabel>
         <Input
           id="contactEmail"
           type="email"
@@ -158,9 +154,7 @@ export default function CreateLeadForm() {
       </Field>
 
       <Field>
-        <FieldLabel htmlFor="subject">
-          Subject <span className="text-xs text-destructive">*</span>
-        </FieldLabel>
+        <FieldLabel htmlFor="subject">Subject</FieldLabel>
         <Select
           items={subjects}
           value={subject}
@@ -184,10 +178,7 @@ export default function CreateLeadForm() {
       </Field>
 
       <Field>
-        <FieldLabel htmlFor="message">
-          Message
-          <FieldRequiredIndicator />
-        </FieldLabel>
+        <FieldLabel htmlFor="message">Message</FieldLabel>
         <Textarea
           id="message"
           rows={6}

@@ -13,11 +13,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import {
-  Field,
-  FieldLabel,
-  FieldRequiredIndicator,
-} from '@/components/ui/field';
+import { Field, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import PasswordInput from '@/components/ui/passwordInput';
 import { Spinner } from '@/components/ui/spinner';
@@ -136,9 +132,7 @@ export default function InitUserForm() {
           )}
 
           <Field>
-            <FieldLabel>
-              Username <FieldRequiredIndicator />
-            </FieldLabel>
+            <FieldLabel>Username</FieldLabel>
             <Input
               type="email"
               value={email}
@@ -148,10 +142,7 @@ export default function InitUserForm() {
             />
           </Field>
           <Field>
-            <FieldLabel>
-              Password
-              <FieldRequiredIndicator />
-            </FieldLabel>
+            <FieldLabel>Password</FieldLabel>
             <PasswordInput
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -160,10 +151,7 @@ export default function InitUserForm() {
             />
           </Field>
           <Field>
-            <FieldLabel>
-              Confirm Password
-              <FieldRequiredIndicator />
-            </FieldLabel>
+            <FieldLabel>Confirm Password</FieldLabel>
             <PasswordInput
               value={confirm}
               onChange={(e) => setConfirm(e.target.value)}

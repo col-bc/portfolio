@@ -8,12 +8,12 @@ import { Metadata } from 'next';
 import { DM_Mono, DM_Sans, Sofia_Sans } from 'next/font/google';
 import './globals.css';
 
-const headingFont = Sofia_Sans({
+const geistHeading = Sofia_Sans({
   subsets: ['latin'],
   variable: '--font-heading',
 });
 
-const sansFont = DM_Sans({ subsets: ['latin'], variable: '--font-sans' });
+const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-sans' });
 
 const monoFont = DM_Mono({
   subsets: ['latin'],
@@ -80,12 +80,13 @@ export default async function RootLayout({
       suppressHydrationWarning
       className={cn(
         monoFont.variable,
-        sansFont.variable,
-        headingFont.variable,
         'antialiased',
         'font-mono',
         'font-sans',
-        'font-heading'
+        'font-heading',
+        'font-sans',
+        dmSans.variable,
+        geistHeading.variable
       )}
     >
       <body>
