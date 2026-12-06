@@ -3,9 +3,10 @@
 import { createApiKey } from '@/lib/api/apiActions.';
 import { Models } from '@/prisma/contract';
 import { AlertFeedback } from '@/types';
+import { IconAlertCircleFilled } from '@tabler/icons-react';
 import Link from 'next/link';
 import React from 'react';
-import { Alert, AlertDescription, AlertIcon, AlertTitle } from '../ui/alert';
+import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
 import { Button } from '../ui/button';
 import {
   Dialog,
@@ -114,7 +115,7 @@ function ApiKeyForm({
           <form onSubmit={handleSubmit} className="space-y-4">
             {alert && (
               <Alert>
-                <AlertIcon type={alert.type} />
+                <IconAlertCircleFilled />
                 <AlertTitle>{alert.title}</AlertTitle>
                 <AlertDescription>{alert.message}</AlertDescription>
               </Alert>

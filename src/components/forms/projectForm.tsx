@@ -9,6 +9,7 @@ import { ProjectWithImages } from '@/lib/project/projectDAL';
 import { formatTimestamp } from '@/lib/util/formats';
 import { Models } from '@/prisma/contract';
 import { AlertFeedback } from '@/types';
+import { IconAlertCircleFilled } from '@tabler/icons-react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import React from 'react';
@@ -22,7 +23,7 @@ import {
 } from 'react-icons/tb';
 import { toast } from 'sonner';
 import ConfirmDelete from '../confirmDelete';
-import { Alert, AlertDescription, AlertIcon, AlertTitle } from '../ui/alert';
+import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
 import {
   Attachment,
   AttachmentAction,
@@ -197,7 +198,7 @@ export default function ProjectForm({
     >
       {alert && (
         <Alert>
-          <AlertIcon type={alert.type} />
+          <IconAlertCircleFilled />
           <AlertTitle>{alert.title}</AlertTitle>
           <AlertDescription>{alert.message}</AlertDescription>
         </Alert>

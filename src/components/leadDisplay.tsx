@@ -3,6 +3,7 @@
 import { deleteLead, updateLead } from '@/lib/lead/leadActions';
 import { Models } from '@/prisma/contract';
 import { AlertFeedback } from '@/types';
+import { IconAlertCircleFilled } from '@tabler/icons-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import React, { useState } from 'react';
@@ -18,13 +19,7 @@ import {
   TbX,
 } from 'react-icons/tb';
 import ConfirmDelete from './confirmDelete';
-import {
-  Alert,
-  AlertAction,
-  AlertDescription,
-  AlertIcon,
-  AlertTitle,
-} from './ui/alert';
+import { Alert, AlertAction, AlertDescription, AlertTitle } from './ui/alert';
 import { Avatar, AvatarFallback } from './ui/avatar';
 import { Button, buttonVariants } from './ui/button';
 import { Card, CardContent, CardFooter, CardHeader } from './ui/card';
@@ -110,7 +105,7 @@ export default function LeadDisplay({ lead }: { lead: Models.public_Lead }) {
 
       {alert && (
         <Alert>
-          <AlertIcon type={alert.type} />
+          <IconAlertCircleFilled type={alert.type} />
           <AlertTitle>{alert.title}</AlertTitle>
           <AlertDescription>{alert.message}</AlertDescription>
           <AlertAction

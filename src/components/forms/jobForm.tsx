@@ -4,6 +4,7 @@ import { createJob, deleteJob, updateJob } from '@/lib/job/jobActions';
 import { formatTimestamp } from '@/lib/util/formats';
 import { Models } from '@/prisma/contract';
 import { AlertFeedback } from '@/types';
+import { IconAlertCircleFilled } from '@tabler/icons-react';
 import { cn } from 'cn';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
@@ -18,7 +19,7 @@ import {
 } from 'react-icons/tb';
 import ConfirmDelete from '../confirmDelete';
 import { DatePickerField } from '../datePickerField';
-import { Alert, AlertDescription, AlertIcon, AlertTitle } from '../ui/alert';
+import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
 import {
   Attachment,
   AttachmentAction,
@@ -193,7 +194,7 @@ export default function JobForm({ job }: { job: Models.public_Job | null }) {
     >
       {alert && (
         <Alert>
-          <AlertIcon type={alert.type} />
+          <IconAlertCircleFilled />
           <AlertTitle>{alert.title}</AlertTitle>
           <AlertDescription>{alert.message}</AlertDescription>
         </Alert>
