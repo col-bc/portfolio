@@ -5,7 +5,7 @@ import { Models } from '@/prisma/contract';
 import { AnimatePresence, motion } from 'framer-motion';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import React, { useState } from 'react';
 import {
   TbBrandGithub,
   TbBrandLinkedin,
@@ -41,7 +41,7 @@ function LinkList({ onNavigate }: { onNavigate?: () => void }) {
 
   const linkClasses = (path: string) => {
     const baseClasses =
-      'text-base px-3 py-2 rounded transition-colors duration-200 hover:text-foreground w-full block';
+      'text-base px-3 py-2 transition-colors duration-200 hover:text-foreground w-full block';
     return pathname === path
       ? `${baseClasses} text-foreground font-medium bg-muted`
       : `${baseClasses} text-muted-foreground font-normal`;
@@ -79,48 +79,43 @@ export default function Navigation({
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="relative bg-card">
-      <header className="">
-        <div className="container mx-auto flex max-w-5xl gap-2.5 px-4 py-2.5">
-          <div className="mr-auto flex max-w-80 flex-1 flex-col">
-            <Link
-              href="/"
-              className="font-heading text-3xl font-medium tracking-tighter text-balance text-foreground transition-colors duration-200 hover:text-primary"
-            >
-              Colby Cooper
-            </Link>
-            <span className="mb-2.5 text-sm text-pretty text-muted-foreground">
-              Technical Problem Solver & Software Developer
-            </span>
-          </div>
-          <div className="hidden gap-2.5 md:flex">
-            <Link
-              href="https://github.com/col-bc"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonVariants({
-                variant: 'secondary',
-                size: 'icon-sm',
-              })}
-            >
-              <TbBrandGithub />
-            </Link>
-            <Link
-              href="https://www.linkedin.com/in/colbycooper/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonVariants({
-                variant: 'secondary',
-                size: 'icon-sm',
-              })}
-            >
-              <TbBrandLinkedin />
-            </Link>
-          </div>
+    <React.Fragment>
+      <div className="container mx-auto flex max-w-5xl gap-2.5 px-4 py-2.5">
+        <div className="mr-auto flex max-w-80 flex-1 flex-col">
+          <Link
+            href="/"
+            className="font-heading text-3xl font-medium tracking-tighter text-balance text-foreground transition-colors duration-200 hover:text-primary"
+          >
+            Colby Cooper
+          </Link>
         </div>
-      </header>
+        <div className="hidden gap-2.5 md:flex">
+          <Link
+            href="https://github.com/col-bc"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonVariants({
+              variant: 'secondary',
+              size: 'icon-sm',
+            })}
+          >
+            <TbBrandGithub />
+          </Link>
+          <Link
+            href="https://www.linkedin.com/in/colbycooper/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonVariants({
+              variant: 'secondary',
+              size: 'icon-sm',
+            })}
+          >
+            <TbBrandLinkedin />
+          </Link>
+        </div>
+      </div>
 
-      <div className="w-full border-y border-muted shadow">
+      <div className="w-full bg-muted/50">
         <nav className="container mx-auto flex max-w-5xl items-center justify-between px-4 py-1.5">
           {/* Desktop Links */}
           <div className="hidden flex-1 gap-2 md:flex">
@@ -276,6 +271,6 @@ export default function Navigation({
           )}
         </AnimatePresence>
       </div>
-    </div>
+    </React.Fragment>
   );
 }

@@ -5,20 +5,17 @@ import { getCurrentUser } from '@/lib/auth/session';
 import { cn } from '@/lib/utils';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { Metadata } from 'next';
-import { DM_Mono, DM_Sans, Sofia_Sans } from 'next/font/google';
+import { JetBrains_Mono, Josefin_Sans } from 'next/font/google';
 import './globals.css';
 
-const geistHeading = Sofia_Sans({
+const josefinSans = Josefin_Sans({
   subsets: ['latin'],
   variable: '--font-heading',
 });
 
-const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-sans' });
-
-const monoFont = DM_Mono({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  variable: '--font-mono',
-  weight: ['400'],
+  variable: '--font-sans',
 });
 
 export const metadata: Metadata = {
@@ -79,14 +76,12 @@ export default async function RootLayout({
       lang="en"
       suppressHydrationWarning
       className={cn(
-        monoFont.variable,
         'antialiased',
-        'font-mono',
-        'font-sans',
         'font-heading',
         'font-sans',
-        dmSans.variable,
-        geistHeading.variable
+        'font-mono',
+        josefinSans.variable,
+        jetbrainsMono.variable
       )}
     >
       <body>

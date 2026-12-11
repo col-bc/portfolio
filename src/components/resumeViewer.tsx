@@ -73,7 +73,7 @@ export default function ResumeViewer({
   }
 
   return (
-    <Card className="relative flex min-h-96 w-full min-w-0 items-center justify-center rounded-lg p-4 shadow">
+    <Card className="relative flex min-h-96 w-full min-w-0 items-center justify-center border p-4">
       <div ref={rulerRef} className="absolute inset-x-4 top-4 h-0" />
 
       <div className="flex w-full min-w-0 justify-center overflow-hidden">

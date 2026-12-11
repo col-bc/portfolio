@@ -19,12 +19,14 @@ export default async function ProjectsPage() {
         <h1 className="font-heading text-4xl font-black tracking-tight text-balance md:text-5xl">
           Projects
         </h1>
-        <p className="text-base leading-loose text-pretty text-muted-foreground">
-          A collection of my personal and professional projects, showcasing my
-          skills and experience in software development. Each project includes a
-          brief description, the technologies used, and links to the live demo
-          or source code.
-        </p>
+        <div className="flex flex-col gap-4">
+          <p className="text-base leading-loose text-pretty text-foreground">
+            A collection of my personal and professional projects, showcasing my
+            skills and experience in software development. Each project includes
+            a brief description, the technologies used, and links to the live
+            demo or source code.
+          </p>
+        </div>
       </div>
 
       {projects.map(

@@ -21,16 +21,18 @@ export default function ContactPage() {
         <h1 className="font-heading text-4xl font-black tracking-tight text-balance md:text-5xl">
           Get in Touch
         </h1>
-        <p className="text-lg leading-loose text-pretty text-muted-foreground">
-          Whether you&apos;re looking to collaborate on a new project or want to
-          discuss an open role, I&apos;d love to connect. Fill out the form
-          below and I&apos;ll be in touch shortly.
-        </p>
+        <div className="flex flex-col gap-4">
+          <p className="text-base leading-loose text-pretty text-foreground">
+            Whether you&apos;re looking to collaborate on a new project or want
+            to discuss an open role, I&apos;d love to connect. Fill out the form
+            below and I&apos;ll be in touch shortly.
+          </p>
+        </div>
       </div>
 
       <div className="mb-8 grid w-full grid-cols-1 gap-8 md:grid-cols-2">
         <ContactForm />
-        <div className="flex h-full w-full flex-col justify-center space-y-8 rounded-xl bg-muted p-8 lg:p-12">
+        <div className="flex h-full w-full flex-col justify-center space-y-8 rounded-xl bg-muted/50 p-8 lg:p-12">
           <div>
             <h3 className="font-heading text-xl font-semibold">
               Direct Contact

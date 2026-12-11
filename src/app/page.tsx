@@ -292,7 +292,7 @@ export default async function Page() {
         </div>
 
         <div className="mt-4 grid grid-cols-1 gap-6 md:grid-cols-2">
-          <Card className="shadow">
+          <Card className="border">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <TbBrowser className="size-5" /> Front-End
@@ -310,7 +310,7 @@ export default async function Page() {
             </CardContent>
           </Card>
 
-          <Card className="shadow">
+          <Card className="border">
             <CardHeader>
               <CardTitle className="flex items-center gap-1">
                 <TbServer className="size-5" /> Back-End
@@ -328,7 +328,7 @@ export default async function Page() {
             </CardContent>
           </Card>
 
-          <Card className="shadow">
+          <Card className="border">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <TbTools className="size-5" /> Infrastructure
@@ -346,7 +346,7 @@ export default async function Page() {
             </CardContent>
           </Card>
 
-          <Card className="shadow">
+          <Card className="border">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <TbBriefcase className="size-5" /> Soft Skills

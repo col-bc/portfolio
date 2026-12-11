@@ -71,7 +71,7 @@ export default async function AboutPage() {
       <section className="flex flex-col gap-6 md:gap-8">
         <Heading size="sub">Education</Heading>
 
-        <Card className="shadow">
+        <Card className="border">
           <CardHeader className="relative flex flex-col">
             <div className="flex items-start gap-2">
               <Avatar className="size-12 border-2 border-muted">
@@ -188,7 +188,7 @@ export default async function AboutPage() {
 
         {sortedJobs.length !== 0
           ? sortedJobs.map((job, index) => (
-              <Card className="shadow" key={index}>
+              <Card className="border" key={index}>
                 <CardHeader className="relative flex flex-col">
                   <div className="flex items-start gap-2">
                     <Avatar className="size-12 border-2 border-muted">
@@ -210,7 +210,7 @@ export default async function AboutPage() {
                     </div>
                   </div>
                   <CardDescription>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm leading-loose text-pretty text-muted-foreground">
                       {formatDate(job.startDate)} -{' '}
                       {job.endDate ? formatDate(job.endDate) : 'Present'}{' '}
                       <span className="text-xs text-muted-foreground">
@@ -250,7 +250,7 @@ export default async function AboutPage() {
       <section className="flex flex-col gap-6 md:gap-8">
         <Heading size="sub">Certifications</Heading>
 
-        <Card className="shadow">
+        <Card className="border">
           <CardHeader className="relative flex flex-col">
             <div className="flex items-start gap-2">
               <Avatar className="size-12 border-2 border-muted">
@@ -273,7 +273,7 @@ export default async function AboutPage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col">
-            <p className="text-sm leading-relaxed text-foreground">
+            <p className="text-sm leading-relaxed text-pretty text-foreground">
               Completed intensive training in advanced interview and
               interrogation techniques, focusing on non-confrontational methods
               to elicit accurate and reliable information from subjects.
@@ -305,7 +305,7 @@ export default async function AboutPage() {
           </CardFooter>
         </Card>
 
-        <Card className="shadow">
+        <Card className="border">
           <CardHeader className="relative flex flex-col">
             <div className="flex items-start gap-2">
               <Avatar className="size-12 border-2 border-muted">
@@ -326,7 +326,7 @@ export default async function AboutPage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col">
-            <p className="text-sm leading-relaxed text-foreground">
+            <p className="text-sm leading-relaxed text-pretty text-foreground">
               Mastered advanced verbal de-escalation strategies to identify,
               prevent, and mitigate workplace aggression and violence. Trained
               in the use of reasonable and appropriate force, including physical
@@ -361,7 +361,7 @@ export default async function AboutPage() {
       {/* Summary */}
       <section className="flex flex-col gap-6 md:gap-8">
         <Heading size="sub">Summary</Heading>
-        <p className="text-base leading-relaxed text-foreground">
+        <p className="text-base leading-relaxed text-pretty text-foreground">
           I am a dedicated and results-driven software engineer with a strong
           foundation in full-stack development, cloud computing, and AI
           integration. My passion for technology and continuous learning drives

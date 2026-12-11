@@ -51,7 +51,7 @@ export default function ProjectCard({
   return (
     <Card
       className={cn(
-        'flex w-full flex-col gap-0 overflow-hidden p-0 shadow transition-all hover:shadow-md',
+        'flex w-full flex-col gap-0 overflow-hidden border p-0 transition-all',
         reverse ? 'lg:flex-row-reverse' : 'lg:flex-row'
       )}
     >

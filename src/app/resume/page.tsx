@@ -22,11 +22,13 @@ export default async function ResumePage() {
         <h1 className="font-heading text-4xl font-black tracking-tight text-balance md:text-5xl">
           Resume
         </h1>
-        <p className="text-base leading-loose text-pretty text-muted-foreground">
-          Review my traditional document below, or chat with my custom AI
-          assistant to quickly find specific details about my engineering
-          background, technical skills, and education.
-        </p>
+        <div className="flex flex-col gap-4">
+          <p className="text-base leading-loose text-pretty text-foreground">
+            Review my traditional document below, or chat with my custom AI
+            assistant to quickly find specific details about my engineering
+            background, technical skills, and education.
+          </p>
+        </div>
       </div>
       <div className="mt-4 flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-12">
         <div className="flex w-full min-w-0 flex-col gap-3 md:w-auto lg:w-3/5">
@@ -53,10 +55,7 @@ export default async function ResumePage() {
               <h3 className="text-sm font-semibold tracking-wider text-muted-foreground uppercase">
                 Interactive Copilot
               </h3>
-              <Badge
-                variant="secondary"
-                className="bg-blue-500/10 text-blue-500 hover:bg-blue-500/20"
-              >
+              <Badge variant="secondary" className="bg-primary/15 text-primary">
                 BETA
               </Badge>
             </div>
