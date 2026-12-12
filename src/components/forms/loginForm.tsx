@@ -24,6 +24,7 @@ import { Button, buttonVariants } from '../ui/button';
 import {
   Card,
   CardContent,
+  CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
@@ -136,13 +137,18 @@ export default function LoginForm({ onSuccess }: { onSuccess?: () => void }) {
 
   return (
     <form onSubmit={handleSubmit}>
-      <Card className="shadow">
+      <Card className="mx-auto w-full max-w-sm">
         <CardHeader>
-          <CardTitle className="text-sm font-semibold tracking-wider text-muted-foreground uppercase">
+          <CardTitle className="text-sm font-semibold tracking-wider text-muted-foreground">
             {step === 'password'
               ? 'Enter Your Credentials'
               : '2-Step Verification'}
           </CardTitle>
+          <CardDescription className="text-xs text-muted-foreground">
+            {step === 'password'
+              ? 'Please enter your credentials to log in.'
+              : 'Enter the code from your authenticator app.'}
+          </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-6">
           {error && (
@@ -244,7 +250,7 @@ export default function LoginForm({ onSuccess }: { onSuccess?: () => void }) {
             </FieldContent>
           </Field>
 
-          {step === 'password' && (
+          <Field hidden={step !== 'password'}>
             <Turnstile
               ref={turnstileRef}
               siteKey="0x4AAAAAACrt5VbunM62aYIZ"
@@ -258,7 +264,7 @@ export default function LoginForm({ onSuccess }: { onSuccess?: () => void }) {
                 setTsToken(token);
               }}
             />
-          )}
+          </Field>
         </CardContent>
         <CardFooter>
           <div className="flex w-full gap-2 md:gap-4">
