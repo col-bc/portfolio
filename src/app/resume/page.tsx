@@ -30,8 +30,8 @@ export default async function ResumePage() {
           </p>
         </div>
       </div>
-      <div className="mt-4 flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-12">
-        <div className="flex w-full min-w-0 flex-col gap-3 md:w-auto lg:w-3/5">
+      <div className="mt-4 flex flex-col gap-8 md:flex-row lg:items-start lg:gap-12">
+        <div className="flex w-full min-w-0 flex-col gap-3 md:w-1/2 lg:w-3/5">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-semibold tracking-wider text-muted-foreground uppercase">
               Document View
@@ -49,7 +49,7 @@ export default async function ResumePage() {
           <ResumeViewer resumeFile={resume} />
         </div>
 
-        <div className="sticky top-24 flex w-full flex-col gap-3 lg:w-2/5">
+        <div className="sticky top-24 flex w-full flex-col gap-3 md:w-1/2 lg:w-2/5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <h3 className="text-sm font-semibold tracking-wider text-muted-foreground uppercase">

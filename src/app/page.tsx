@@ -179,22 +179,25 @@ export default async function Page() {
   const projects = await getProjects();
 
   return (
-    <div className="flex flex-col gap-16 px-4 py-12 md:gap-20 md:pb-20 lg:gap-24 lg:pb-24">
+    <div className="flex flex-col gap-16 px-4 py-6 sm:py-12 md:gap-20 md:pb-20 lg:gap-24 lg:pb-24">
       {/* --- HERO --- */}
-      <section className="flex flex-col gap-8 text-sm leading-loose">
-        <div className="flex justify-between">
-          <div className="flex flex-col gap-3">
-            <h1 className="max-w-xl font-heading text-4xl leading-tight font-black tracking-tight text-balance md:text-5xl">
-              Investigator Turned Software Engineer
-            </h1>
-            <h3 className="max-w-2xl font-heading text-lg leading-relaxed tracking-tight text-balance text-foreground md:text-xl">
-              I am a technical problem-solver who treats every operational
-              bottleneck, data discrepancy, and software bug like an
-              investigation.
-            </h3>
-          </div>
-          <Lottie src={animation} className="size-48!" autoplay loop />
+      <section className="flex flex-col gap-4 text-sm leading-loose lg:gap-8">
+        <div className="flex flex-col-reverse justify-between gap-4 sm:flex-row md:flex-row">
+          <h1 className="max-w-xl font-heading text-4xl leading-tight font-black tracking-tight text-balance md:text-5xl">
+            Investigator Turned Software Engineer
+          </h1>
+          <Lottie
+            src={animation}
+            className="size-24! md:size-32!"
+            autoplay
+            loop
+          />
         </div>
+
+        <h3 className="max-w-2xl font-heading text-lg leading-relaxed tracking-tight text-balance text-foreground md:text-xl">
+          I am a technical problem-solver who treats every operational
+          bottleneck, data discrepancy, and software bug like an investigation.
+        </h3>
         <p className="max-w-2xl text-base leading-loose text-pretty text-foreground">
           With over five years of experience managing and investigating
           systematic loss, corporate compliance and risk mitigation for Fortune
@@ -254,6 +257,7 @@ export default async function Page() {
                   key={project.id}
                   project={project}
                   reverse={index % 2 === 1}
+                  compact
                 />
               ))
           ) : (

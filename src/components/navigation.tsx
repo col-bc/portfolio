@@ -5,7 +5,7 @@ import { Models } from '@/prisma/contract';
 import { AnimatePresence, motion } from 'framer-motion';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {
   TbBrandGithub,
   TbBrandLinkedin,
@@ -62,7 +62,7 @@ function LinkList({ onNavigate }: { onNavigate?: () => void }) {
           key={link.href}
           href={link.href}
           onClick={onNavigate}
-          className={cn(linkClasses(link.href), 'md:w-auto md:py-1.5')}
+          className={cn(linkClasses(link.href), 'sm:w-auto sm:py-1.5')}
         >
           {link.label}
         </Link>
@@ -79,8 +79,8 @@ export default function Navigation({
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <React.Fragment>
-      <div className="container mx-auto flex max-w-5xl gap-2.5 px-4 py-2.5">
+    <header className="bg-background">
+      <div className="container mx-auto flex max-w-5xl gap-4 p-4">
         <div className="mr-auto flex max-w-80 flex-1 flex-col">
           <Link
             href="/"
@@ -89,15 +89,17 @@ export default function Navigation({
             Colby Cooper
           </Link>
         </div>
-        <div className="hidden gap-2.5 md:flex">
+        <div className="hidden gap-3 sm:flex">
           <Link
             href="https://github.com/col-bc"
             target="_blank"
             rel="noopener noreferrer"
-            className={buttonVariants({
-              variant: 'secondary',
-              size: 'icon-sm',
-            })}
+            className={cn(
+              buttonVariants({
+                variant: 'ghost',
+                size: 'icon-sm',
+              })
+            )}
           >
             <TbBrandGithub />
           </Link>
@@ -105,10 +107,12 @@ export default function Navigation({
             href="https://www.linkedin.com/in/colbycooper/"
             target="_blank"
             rel="noopener noreferrer"
-            className={buttonVariants({
-              variant: 'secondary',
-              size: 'icon-sm',
-            })}
+            className={cn(
+              buttonVariants({
+                variant: 'ghost',
+                size: 'icon-sm',
+              })
+            )}
           >
             <TbBrandLinkedin />
           </Link>
@@ -116,14 +120,14 @@ export default function Navigation({
       </div>
 
       <div className="w-full bg-muted/50">
-        <nav className="container mx-auto flex max-w-5xl items-center justify-between px-4 py-1.5">
+        <nav className="container mx-auto flex max-w-5xl items-center justify-between px-4 py-2">
           {/* Desktop Links */}
-          <div className="hidden flex-1 gap-2 md:flex">
+          <div className="hidden flex-1 gap-2 sm:flex">
             <LinkList />
           </div>
 
           {/* Action Items */}
-          <div className="ml-auto flex items-center gap-2 md:ml-0">
+          <div className="ml-auto flex items-center gap-2 sm:ml-0">
             {!!user && (
               <DropdownMenu>
                 <DropdownMenuTrigger
@@ -239,7 +243,7 @@ export default function Navigation({
             <Button
               variant="ghost"
               size="icon"
-              className="md:hidden"
+              className="sm:hidden"
               onClick={() => setIsOpen((prev) => !prev)}
               aria-label="Toggle Navigation"
             >
@@ -247,7 +251,6 @@ export default function Navigation({
             </Button>
           </div>
         </nav>
-
         <AnimatePresence>
           {isOpen && (
             <motion.div
@@ -256,9 +259,9 @@ export default function Navigation({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.2 }}
-              className="absolute top-full left-0 z-50! w-full px-4 pt-2 pb-4 md:hidden"
+              className="w-full sm:hidden"
             >
-              <div className="flex w-full flex-col gap-1 rounded-lg border border-border bg-background p-4 shadow">
+              <div className="flex w-full flex-col gap-1 rounded-lg border border-border">
                 <LinkList onNavigate={() => setIsOpen(false)} />
                 {!!user && (
                   <>
@@ -271,6 +274,6 @@ export default function Navigation({
           )}
         </AnimatePresence>
       </div>
-    </React.Fragment>
+    </header>
   );
 }

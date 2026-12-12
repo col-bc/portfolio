@@ -1,6 +1,7 @@
 import CurrentTime from '@/components/currentTime';
 import ContactForm from '@/components/forms/contactForm';
 import { buttonVariants } from '@/components/ui/button';
+import { cn } from 'cn';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import {
@@ -69,10 +70,12 @@ export default function ContactPage() {
               <Link
                 href="https://github.com/col-bc"
                 target="_blank"
-                className={buttonVariants({
-                  variant: 'link',
-                  className: 'w-fit justify-start',
-                })}
+                className={cn(
+                  buttonVariants({
+                    variant: 'link',
+                    className: 'w-fit justify-start text-primary/80',
+                  })
+                )}
               >
                 <TbBrandGithub className="mr-2 h-5 w-5" />
                 GitHub Repositories
@@ -80,10 +83,12 @@ export default function ContactPage() {
               <Link
                 href="https://www.linkedin.com/in/colbycooper/"
                 target="_blank"
-                className={buttonVariants({
-                  variant: 'link',
-                  className: 'w-fit justify-start',
-                })}
+                className={cn(
+                  buttonVariants({
+                    variant: 'link',
+                    className: 'w-fit justify-start',
+                  })
+                )}
               >
                 <TbBrandLinkedin className="mr-2 h-5 w-5" />
                 LinkedIn Profile
@@ -91,10 +96,12 @@ export default function ContactPage() {
               <Link
                 href="https://app.joinhandshake.com/profiles/acca2t"
                 target="_blank"
-                className={buttonVariants({
-                  variant: 'link',
-                  className: 'w-fit justify-start',
-                })}
+                className={cn(
+                  buttonVariants({
+                    variant: 'link',
+                    className: 'w-fit justify-start',
+                  })
+                )}
               >
                 Handshake Profile
               </Link>

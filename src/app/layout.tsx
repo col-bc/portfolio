@@ -5,15 +5,15 @@ import { getCurrentUser } from '@/lib/auth/session';
 import { cn } from '@/lib/utils';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { Metadata } from 'next';
-import { JetBrains_Mono, Josefin_Sans } from 'next/font/google';
+import { Red_Hat_Display, Red_Hat_Text } from 'next/font/google';
 import './globals.css';
 
-const josefinSans = Josefin_Sans({
+const fontHeading = Red_Hat_Display({
   subsets: ['latin'],
   variable: '--font-heading',
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const fontSans = Red_Hat_Text({
   subsets: ['latin'],
   variable: '--font-sans',
 });
@@ -79,15 +79,14 @@ export default async function RootLayout({
         'antialiased',
         'font-heading',
         'font-sans',
-        'font-mono',
-        josefinSans.variable,
-        jetbrainsMono.variable
+        fontHeading.variable,
+        fontSans.variable
       )}
     >
       <body>
         <GoogleAnalytics gaId="G-CBL0YRB69Y" />
         <ThemeProvider>
-          <main className="flex min-h-screen max-w-screen flex-col overflow-x-clip bg-mist-50 font-sans text-foreground dark:bg-mist-950">
+          <main className="flex min-h-screen max-w-screen flex-col overflow-x-clip bg-background font-sans text-foreground">
             <Navigation user={user} />
 
             <div className="container mx-auto flex max-w-5xl flex-1 flex-col">

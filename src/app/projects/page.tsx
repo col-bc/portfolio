@@ -36,6 +36,7 @@ export default async function ProjectsPage() {
               key={project.id}
               project={project}
               reverse={index % 2 === 1}
+              compact
             />
           )
       )}
