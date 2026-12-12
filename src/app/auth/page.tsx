@@ -27,9 +27,7 @@ export default async function AuthPage() {
           </p>
         </div>
 
-        <div className="w-full">
-          <LoginForm />
-        </div>
+        <LoginForm />
       </div>
     </section>
   );
