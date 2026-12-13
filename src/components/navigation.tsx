@@ -131,7 +131,9 @@ export default function Navigation({
             {!!user && (
               <DropdownMenu>
                 <DropdownMenuTrigger
-                  className={buttonVariants({ variant: 'ghost', size: 'icon' })}
+                  className={cn(
+                    buttonVariants({ variant: 'destructive', size: 'icon' })
+                  )}
                 >
                   <TbSettings />
                 </DropdownMenuTrigger>
@@ -251,29 +253,29 @@ export default function Navigation({
             </Button>
           </div>
         </nav>
-        <AnimatePresence>
-          {isOpen && (
-            <motion.div
-              key="mobile-nav"
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.2 }}
-              className="w-full sm:hidden"
-            >
-              <div className="flex w-full flex-col gap-1 rounded-lg border border-border">
-                <LinkList onNavigate={() => setIsOpen(false)} />
-                {!!user && (
-                  <>
-                    <Separator className="my-2" />
-                    <LogoutButton />
-                  </>
-                )}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            key="mobile-nav"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
+            className="w-full p-4 sm:hidden"
+          >
+            <div className="flex w-full flex-col gap-1 rounded-lg border border-border">
+              <LinkList onNavigate={() => setIsOpen(false)} />
+              {!!user && (
+                <>
+                  <Separator className="my-2" />
+                  <LogoutButton />
+                </>
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

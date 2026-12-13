@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  TbBrandGithub,
   TbExternalLink,
   TbEye,
   TbEyeOff,
@@ -29,6 +28,7 @@ import {
 import { ProjectWithImages } from '@/lib/project/projectDAL';
 import { cn } from '@/lib/utils';
 import { Models } from '@/prisma/contract';
+import { IconFolderCode } from '@tabler/icons-react';
 import {
   Dialog,
   DialogClose,
@@ -48,24 +48,21 @@ export default function ProjectCard({
   project,
   reverse = false,
   showActions = false,
-  compact = false,
 }: ProjectCardProps) {
   return (
     <Card
       className={cn(
-        'flex w-full flex-col gap-0 overflow-hidden border p-0 transition-all',
-        reverse ? 'lg:flex-row-reverse' : 'lg:flex-row',
-        compact && 'sm:flex-row!'
+        'flex w-full flex-col gap-0 overflow-hidden p-0 transition-all sm:flex-row',
+        reverse ? 'lg:flex-row-reverse' : 'lg:flex-row'
       )}
     >
       {/* Carousel Container */}
       <div
         className={cn(
-          'relative min-h-62.5 w-full shrink-0 bg-muted lg:min-h-87.5 lg:w-5/12',
+          'relative min-h-62.5 w-full shrink-0 bg-muted sm:min-h-40 sm:w-6/12 lg:min-h-87.5 lg:w-5/12',
           reverse
             ? 'border-b lg:border-b-0 lg:border-l'
-            : 'border-b lg:border-r lg:border-b-0',
-          compact && 'sm:min-h-40 sm:w-6/12'
+            : 'border-b lg:border-r lg:border-b-0'
         )}
       >
         {project.images.length > 0 ? (
@@ -140,9 +137,7 @@ export default function ProjectCard({
         <div>
           <CardHeader className="p-6 pb-4 lg:p-8 lg:pb-4">
             <div className="items center flex justify-between">
-              <CardTitle className="text-2xl font-bold text-balance">
-                {project.title}
-              </CardTitle>
+              <CardTitle>{project.title}</CardTitle>
               {showActions && (
                 <div className="flex gap-2">
                   <Badge variant="secondary" className="h-8 w-8 font-medium">
@@ -173,8 +168,7 @@ export default function ProjectCard({
             </div>
             <CardDescription
               className={cn(
-                'mt-2 text-base leading-loose text-pretty text-muted-foreground',
-                compact && 'leading-snug! sm:text-sm!'
+                'mt-2 text-sm leading-snug text-pretty text-muted-foreground sm:text-base md:leading-relaxed'
               )}
             >
               {project.description}
@@ -213,8 +207,8 @@ export default function ProjectCard({
               rel="noopener noreferrer"
               className={cn(buttonVariants({ variant: 'outline' }))}
             >
-              <TbBrandGithub className="mr-2" size={18} />
-              View Source
+              <IconFolderCode size={18} />
+              View Source Code
             </Link>
           )}
         </CardFooter>

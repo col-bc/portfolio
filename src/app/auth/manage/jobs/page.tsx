@@ -32,9 +32,17 @@ export const metadata: Metadata = {
 export default async function ManageJobsPage() {
   const jobs = await getJobs();
   const currentJobs = jobs.filter((job) => job.isCurrent);
-  const chronoJobs = [...jobs].sort(
-    (a, b) => b.startDate.getTime() - a.startDate.getTime()
-  );
+  const sortedJobs = jobs
+    ? jobs.sort((a, b) => {
+        const endA = a.endDate ? a.endDate.getTime() : Infinity;
+        const endB = b.endDate ? b.endDate.getTime() : Infinity;
+
+        if (endA !== endB) {
+          return endB - endA; // Current (Infinity) first, then newest endDate
+        }
+        return b.startDate.getTime() - a.startDate.getTime();
+      })
+    : [];
 
   return (
     <div className="flex w-full flex-col gap-8 md:gap-12 lg:gap-16">
@@ -91,15 +99,15 @@ export default async function ManageJobsPage() {
             <div className="flex items-center gap-2">
               <Heading size="sub">All Jobs</Heading>
               <Badge variant="secondary" className="font-mono text-lg">
-                {chronoJobs.length}
+                {sortedJobs.length}
               </Badge>
             </div>
             <div className="flex w-full flex-col">
-              {chronoJobs.map((job, idx) => (
+              {sortedJobs.map((job, idx) => (
                 <JobItem
                   key={job.id}
                   job={job}
-                  last={idx === chronoJobs.length - 1}
+                  last={idx === sortedJobs.length - 1}
                 />
               ))}
             </div>

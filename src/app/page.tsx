@@ -1,15 +1,13 @@
-import animation from '@/assets/lottie-magnifying-glass.json';
 import CodeSamples from '@/components/codeSamples';
 import ProjectCard from '@/components/projectCard';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Heading } from '@/components/ui/heading';
 import { Skeleton } from '@/components/ui/skeleton';
 import { getProjects } from '@/lib/project/projectDAL';
 import { cn } from '@/lib/utils';
-import { Lottie } from 'lottie-react';
+import { IconBrandGithub } from '@tabler/icons-react';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import {
@@ -32,7 +30,7 @@ type Skill = {
   category: 'front' | 'back' | 'soft' | 'tools';
 };
 
-const skills: Skill[] = [
+const skillsList: Skill[] = [
   {
     label: 'JavaScript',
     icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg',
@@ -118,6 +116,12 @@ const skills: Skill[] = [
     category: 'tools',
   },
   {
+    label: 'PostgreSQL',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg',
+    url: 'https://www.postgresql.org/',
+    category: 'tools',
+  },
+  {
     label: 'OpenAI',
     icon: 'https://devicons.io/devicons/icons/openai-icon.svg',
     url: 'https://openai.com/',
@@ -181,24 +185,16 @@ export default async function Page() {
   return (
     <div className="flex flex-col gap-16 px-4 py-6 sm:py-12 md:gap-20 md:pb-20 lg:gap-24 lg:pb-24">
       {/* --- HERO --- */}
-      <section className="flex flex-col gap-4 text-sm leading-loose lg:gap-8">
-        <div className="flex flex-col-reverse justify-between gap-4 sm:flex-row md:flex-row">
-          <h1 className="max-w-xl font-heading text-4xl leading-tight font-black tracking-tight text-balance md:text-5xl">
-            Investigator Turned Software Engineer
-          </h1>
-          <Lottie
-            src={animation}
-            className="size-24! md:size-32!"
-            autoplay
-            loop
-          />
-        </div>
+      <section className="mx-auto flex max-w-3xl flex-col gap-4 text-center lg:gap-6">
+        <h1 className="font-heading text-3xl font-black tracking-tight text-balance sm:text-4xl">
+          Investigator Turned Software Engineer
+        </h1>
 
-        <h3 className="max-w-2xl font-heading text-lg leading-relaxed tracking-tight text-balance text-foreground md:text-xl">
+        <h3 className="font-heading text-base leading-relaxed font-light text-balance text-foreground md:text-lg">
           I am a technical problem-solver who treats every operational
           bottleneck, data discrepancy, and software bug like an investigation.
         </h3>
-        <p className="max-w-2xl text-base leading-loose text-pretty text-foreground">
+        <p className="text-sm leading-loose text-balance text-muted-foreground sm:text-base">
           With over five years of experience managing and investigating
           systematic loss, corporate compliance and risk mitigation for Fortune
           50 retailers, I now translate those analytical skills into system
@@ -208,7 +204,7 @@ export default async function Page() {
           precision, strict ethical standards, and the ability to bridge the gap
           between physical operations and digital ecosystems.
         </p>
-        <div className="mt-4 flex gap-4">
+        <div className="flex w-full justify-center gap-4">
           <Link
             href="/resume"
             className={cn(
@@ -241,50 +237,62 @@ export default async function Page() {
       {/* --- FEATURED PROJECTS --- */}
       <section className="flex w-full min-w-0 flex-col items-start gap-8">
         <div className="flex flex-col gap-2">
-          <Heading size="sub">Featured Projects</Heading>
+          <h2 className="font-heading text-xl font-semibold">
+            Featured Projects
+          </h2>
           <p className="text-base leading-relaxed text-muted-foreground">
             Below you will find a selection of my favorite projects that
             highlight my expertise in full-stack development.
           </p>
         </div>
 
-        <div className="flex w-full flex-col gap-8">
-          {projects.filter((project) => project.featured).length > 0 ? (
-            projects
-              .filter((project) => project.featured)
-              .map((project, index) => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  reverse={index % 2 === 1}
-                  compact
-                />
-              ))
-          ) : (
-            <Skeleton className="h-80 w-full" />
-          )}
-        </div>
+        {projects.filter((project) => project.featured).length > 0 ? (
+          projects
+            .filter((project) => project.featured)
+            .map((project, index) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                reverse={(index + 1) % 2 === 1}
+                compact
+              />
+            ))
+        ) : (
+          <Skeleton className="h-80 w-full" />
+        )}
       </section>
 
       {/* --- CODE SAMPLES --- */}
       <section className="flex w-full min-w-0 flex-col items-start gap-8">
         <div className="flex flex-col gap-2">
-          <Heading size="sub">Code Samples</Heading>
+          <h2 className="font-heading text-lg font-semibold">Code Samples</h2>
           <p className="text-base leading-relaxed text-muted-foreground">
             Explore various code snippets demonstrating architectural patterns
             and secure data handling from my recent projects.
           </p>
         </div>
 
-        <div className="mt-4 w-full">
-          <CodeSamples />
+        <CodeSamples />
+
+        <div className="flex w-full items-center justify-center">
+          <Link
+            href="https://github.com/col-bc"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(buttonVariants({ variant: 'secondary' }))}
+          >
+            <IconBrandGithub />
+            See More on GitHub
+          </Link>
         </div>
       </section>
 
       {/* --- SKILLS OVERVIEW SECTION --- */}
       <section className="flex flex-col gap-8">
         <div className="flex flex-col gap-2">
-          <Heading size="sub">Skills Overview</Heading>
+          <h2 className="font-heading text-lg font-semibold">
+            Skills Overview
+          </h2>
           <p className="text-base leading-relaxed text-muted-foreground">
             I am proficient in a wide range of programming languages,
             frameworks, and tools that enable me to build robust and scalable
@@ -296,7 +304,7 @@ export default async function Page() {
         </div>
 
         <div className="mt-4 grid grid-cols-1 gap-6 md:grid-cols-2">
-          <Card className="border">
+          <Card size="sm">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <TbBrowser className="size-5" /> Front-End
@@ -304,7 +312,7 @@ export default async function Page() {
             </CardHeader>
             <CardContent>
               <div className="flex flex-wrap items-center gap-2">
-                {skills
+                {skillsList
                   .filter((skill) => skill.category === 'front')
                   .sort((a, b) => a.label.localeCompare(b.label))
                   .map((skill) => (
@@ -314,7 +322,7 @@ export default async function Page() {
             </CardContent>
           </Card>
 
-          <Card className="border">
+          <Card size="sm">
             <CardHeader>
               <CardTitle className="flex items-center gap-1">
                 <TbServer className="size-5" /> Back-End
@@ -322,7 +330,7 @@ export default async function Page() {
             </CardHeader>
             <CardContent>
               <div className="flex flex-wrap items-center gap-2">
-                {skills
+                {skillsList
                   .filter((skill) => skill.category === 'back')
                   .sort((a, b) => a.label.localeCompare(b.label))
                   .map((skill) => (
@@ -332,7 +340,7 @@ export default async function Page() {
             </CardContent>
           </Card>
 
-          <Card className="border">
+          <Card size="sm">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <TbTools className="size-5" /> Infrastructure
@@ -340,7 +348,7 @@ export default async function Page() {
             </CardHeader>
             <CardContent>
               <div className="flex flex-wrap items-center gap-2">
-                {skills
+                {skillsList
                   .filter((skill) => skill.category === 'tools')
                   .sort((a, b) => a.label.localeCompare(b.label))
                   .map((skill) => (
@@ -350,7 +358,7 @@ export default async function Page() {
             </CardContent>
           </Card>
 
-          <Card className="border">
+          <Card size="sm">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <TbBriefcase className="size-5" /> Soft Skills
@@ -358,7 +366,7 @@ export default async function Page() {
             </CardHeader>
             <CardContent>
               <div className="flex flex-wrap items-center gap-2">
-                {skills
+                {skillsList
                   .filter((skill) => skill.category === 'soft')
                   .sort((a, b) => a.label.localeCompare(b.label))
                   .map((skill) => (
