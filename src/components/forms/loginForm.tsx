@@ -3,24 +3,26 @@
 import {
   InputOTP,
   InputOTPGroup,
+  InputOTPSeparator,
   InputOTPSlot,
 } from '@/components/ui/input-otp';
 import { login, verifyOtp } from '@/lib/auth/sessionActions';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { Turnstile, TurnstileInstance } from '@marsidev/react-turnstile';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import React from 'react';
+import { Controller, useForm, useWatch } from 'react-hook-form';
 import {
   TbArrowLeft,
   TbCheck,
-  TbCircleXFilled,
   TbEye,
   TbEyeOff,
   TbLockOpen,
-  TbRotate,
 } from 'react-icons/tb';
-import { Alert, AlertAction, AlertDescription, AlertTitle } from '../ui/alert';
-import { Button, buttonVariants } from '../ui/button';
+import z from 'zod/v3';
+import { Alert, AlertDescription } from '../ui/alert';
+import { Button } from '../ui/button';
 import {
   Card,
   CardContent,
@@ -29,7 +31,13 @@ import {
   CardHeader,
   CardTitle,
 } from '../ui/card';
-import { Field, FieldContent, FieldDescription, FieldLabel } from '../ui/field';
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from '../ui/field';
 import { Input } from '../ui/input';
 import {
   InputGroup,
@@ -37,143 +45,120 @@ import {
   InputGroupInput,
 } from '../ui/input-group';
 import { Spinner } from '../ui/spinner';
-import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
+
+export const credentialsSchema = z.object({
+  email: z.string().min(1, 'Email is required').email('Invalid email address'),
+  password: z.string().min(1, 'Password is required'),
+  turnstileToken: z.string().min(1, 'Security challenge is required'),
+});
+
+export const otpSchema = z.object({
+  otp: z.string().length(6, 'Code must be 6 digits'),
+});
+
+export type CredentialsPayload = z.infer<typeof credentialsSchema>;
+export type TwoFactorPayload = z.infer<typeof otpSchema>;
 
 export default function LoginForm({ onSuccess }: { onSuccess?: () => void }) {
   const router = useRouter();
-
   const turnstileRef = React.useRef<TurnstileInstance | null>(null);
 
-  const [error, setError] = React.useState<string | null>(null);
-  const [tsToken, setTsToken] = React.useState<string | null>(null);
   const [step, setStep] = React.useState<'password' | 'otp'>('password');
   const [showPassword, setShowPassword] = React.useState(false);
-  const [otp, setOtp] = React.useState('');
-  const [email, setEmail] = React.useState('');
-  const [password, setPassword] = React.useState('');
+  const [serverError, setServerError] = React.useState<string | null>(null);
+
+  const credentialsForm = useForm<CredentialsPayload>({
+    resolver: zodResolver(credentialsSchema),
+    defaultValues: { email: '', password: '', turnstileToken: '' },
+  });
+  const tsToken = useWatch({
+    control: credentialsForm.control,
+    name: 'turnstileToken',
+  });
+
+  const otpForm = useForm<TwoFactorPayload>({
+    resolver: zodResolver(otpSchema),
+    defaultValues: { otp: '' },
+  });
+
+  const handleSuccessRedirect = () => {
+    if (onSuccess) onSuccess();
+    else router.push('/auth/manage');
+  };
 
   const toggleShowPassword = () => setShowPassword((prev) => !prev);
 
-  const loginWithPassword = async () => {
-    if (!email || !password) {
-      setError('Missing required fields.');
-      turnstileRef.current?.reset();
-      return;
-    }
-
-    const token = tsToken || turnstileRef.current?.getResponse() || '';
-    if (!token) {
-      setError(
-        'Turnstile verification failed. Please refresh the page and try again.'
-      );
-      return;
-    }
-
+  const onCredentialsSubmit = async (data: CredentialsPayload) => {
+    setServerError(null);
     const status = await login({
-      username: email,
-      password,
-      turnstileToken: token,
+      username: data.email,
+      password: data.password,
+      turnstileToken: data.turnstileToken,
     });
 
     if (status.success) {
       if (status.data?.twoFactorEnabled) {
         setStep('otp');
       } else {
-        if (onSuccess === undefined) {
-          router.push('/auth/manage');
-        } else {
-          onSuccess();
-        }
+        handleSuccessRedirect();
       }
     } else {
-      setError(status.error || 'Username or password is incorrect.');
-      setPassword('');
+      setServerError(status.error || 'Username or password is incorrect.');
+      credentialsForm.setValue('password', '');
+      credentialsForm.setValue('turnstileToken', '');
       turnstileRef.current?.reset();
     }
   };
 
-  const submitOtp = async () => {
-    if (!otp) {
-      setError('One Time Password is required.');
-      return;
-    }
-
-    const status = await verifyOtp(otp);
+  const onOtpSubmit = async (data: TwoFactorPayload) => {
+    setServerError(null);
+    const status = await verifyOtp(data.otp);
 
     if (status.success) {
-      if (onSuccess === undefined) {
-        router.push('/auth/manage');
-      } else {
-        onSuccess();
-      }
+      handleSuccessRedirect();
     } else {
-      setError(
+      setServerError(
         status.error ||
-          '2-Step Verification failed. Please check your code generator and try your request again.'
+          '2-Step Verification failed. Please check your code generator and try again.'
       );
-      setOtp('');
+      otpForm.reset();
     }
   };
 
-  async function handleSubmit(e: React.ChangeEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setError(null);
-
+  const onFormSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
     if (step === 'password') {
-      await loginWithPassword();
-    } else if (step === 'otp') {
-      await submitOtp();
+      void credentialsForm.handleSubmit(onCredentialsSubmit)(event);
+    } else {
+      void otpForm.handleSubmit(onOtpSubmit)(event);
     }
-  }
-
-  const reset = () => {
-    setEmail('');
-    setPassword('');
-    setOtp('');
-    setError(null);
-    setStep('password');
-    turnstileRef.current?.reset();
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <Card className="mx-auto w-full max-w-sm">
+    <form onSubmit={onFormSubmit} className="w-full">
+      <Card className="mx-auto w-full max-w-sm border">
         <CardHeader>
-          <CardTitle className="text-sm font-semibold tracking-wider text-muted-foreground">
+          <CardTitle>
             {step === 'password'
               ? 'Enter Your Credentials'
               : '2-Step Verification'}
           </CardTitle>
-          <CardDescription className="text-xs text-muted-foreground">
+          <CardDescription>
             {step === 'password'
               ? 'Please enter your credentials to log in.'
               : 'Enter the code from your authenticator app.'}
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-6">
-          {error && (
-            <Alert>
-              <TbCircleXFilled className="size-4 shrink-0 text-destructive!" />
-              <AlertTitle>Login Unsuccessful</AlertTitle>
-              <AlertDescription>{error}</AlertDescription>
-              <Tooltip>
-                <TooltipTrigger>
-                  <AlertAction
-                    className={buttonVariants({
-                      size: 'icon-sm',
-                      variant: 'secondary',
-                    })}
-                    onClick={() => reset()}
-                  >
-                    <TbRotate />
-                  </AlertAction>
-                </TooltipTrigger>
-                <TooltipContent>Reset form</TooltipContent>
-              </Tooltip>
+          {serverError && (
+            <Alert variant="destructive">
+              <AlertDescription>{serverError}</AlertDescription>
             </Alert>
           )}
 
-          <Field>
+          <Field
+            hidden={step !== 'password'}
+            data-invalid={!!credentialsForm.formState.errors.email}
+          >
             <FieldLabel htmlFor="email">
               Email Address <span className="text-xs text-destructive">*</span>
             </FieldLabel>
@@ -183,13 +168,20 @@ export default function LoginForm({ onSuccess }: { onSuccess?: () => void }) {
               autoComplete="email"
               required
               placeholder="Enter your email address"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              disabled={step === 'otp'}
+              {...credentialsForm.register('email')}
+              aria-invalid={!!credentialsForm.formState.errors.email}
             />
+            {credentialsForm.formState.errors.email && (
+              <FieldError>
+                {credentialsForm.formState.errors.email.message}
+              </FieldError>
+            )}
           </Field>
 
-          <Field>
+          <Field
+            hidden={step !== 'password'}
+            data-invalid={!!credentialsForm.formState.errors.password}
+          >
             <FieldLabel htmlFor="password">
               Password <span className="text-xs text-destructive">*</span>
             </FieldLabel>
@@ -199,10 +191,9 @@ export default function LoginForm({ onSuccess }: { onSuccess?: () => void }) {
                 type={showPassword ? 'text' : 'password'}
                 autoComplete="current-password"
                 required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                {...credentialsForm.register('password')}
+                aria-invalid={!!credentialsForm.formState.errors.password}
                 placeholder="Enter your password"
-                disabled={step === 'otp'}
               />
               <InputGroupButton onClick={toggleShowPassword}>
                 {showPassword ? (
@@ -212,9 +203,17 @@ export default function LoginForm({ onSuccess }: { onSuccess?: () => void }) {
                 )}
               </InputGroupButton>
             </InputGroup>
+            {credentialsForm.formState.errors.password && (
+              <FieldError>
+                {credentialsForm.formState.errors.password.message}
+              </FieldError>
+            )}
           </Field>
 
-          <Field hidden={step !== 'otp'}>
+          <Field
+            hidden={step !== 'otp'}
+            data-invalid={!!otpForm.formState.errors.otp}
+          >
             <div className="flex items-center justify-between">
               <FieldLabel htmlFor="otp">
                 One-Time Password{' '}
@@ -231,26 +230,42 @@ export default function LoginForm({ onSuccess }: { onSuccess?: () => void }) {
               Enter the 6-digit code from your authenticator app or email.
             </FieldDescription>
             <FieldContent>
-              <InputOTP
-                maxLength={6}
-                value={otp}
-                onChange={(val) => setOtp(val)}
-                autoComplete="one-time-code"
-                autoFocus
-              >
-                <InputOTPGroup>
-                  <InputOTPSlot index={0} />
-                  <InputOTPSlot index={1} />
-                  <InputOTPSlot index={2} />
-                  <InputOTPSlot index={3} />
-                  <InputOTPSlot index={4} />
-                  <InputOTPSlot index={5} />
-                </InputOTPGroup>
-              </InputOTP>
+              <Controller
+                control={otpForm.control}
+                name="otp"
+                render={({ field }) => (
+                  <InputOTP
+                    maxLength={6}
+                    value={field.value ?? ''}
+                    onChange={field.onChange}
+                    aria-invalid={!!otpForm.formState.errors.otp}
+                    autoComplete="one-time-code"
+                    autoFocus
+                  >
+                    <InputOTPGroup>
+                      <InputOTPSlot index={0} />
+                      <InputOTPSlot index={1} />
+                      <InputOTPSlot index={2} />
+                    </InputOTPGroup>
+                    <InputOTPSeparator />
+                    <InputOTPGroup>
+                      <InputOTPSlot index={3} />
+                      <InputOTPSlot index={4} />
+                      <InputOTPSlot index={5} />
+                    </InputOTPGroup>
+                  </InputOTP>
+                )}
+              />
             </FieldContent>
+            {otpForm.formState.errors.otp && (
+              <FieldError>{otpForm.formState.errors.otp.message}</FieldError>
+            )}
           </Field>
 
-          <Field hidden={step !== 'password'}>
+          <Field
+            hidden={step !== 'password'}
+            data-invalid={!!credentialsForm.formState.errors.turnstileToken}
+          >
             <Turnstile
               ref={turnstileRef}
               siteKey="0x4AAAAAACrt5VbunM62aYIZ"
@@ -261,9 +276,17 @@ export default function LoginForm({ onSuccess }: { onSuccess?: () => void }) {
                 appearance: 'interaction-only',
               }}
               onSuccess={(token) => {
-                setTsToken(token);
+                credentialsForm.setValue('turnstileToken', token, {
+                  shouldValidate: true,
+                  shouldDirty: true,
+                });
               }}
             />
+            {credentialsForm.formState.errors.turnstileToken && (
+              <FieldError>
+                {credentialsForm.formState.errors.turnstileToken.message}
+              </FieldError>
+            )}
           </Field>
         </CardContent>
         <CardFooter>

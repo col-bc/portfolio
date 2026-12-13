@@ -32,11 +32,19 @@ export default async function AboutPage() {
   const sortedJobs = jobs
     ? jobs
         .filter((job) => job.visible)
-        .sort((a, b) => b.startDate.getTime() - a.startDate.getTime())
+        .sort((a, b) => {
+          const endA = a.endDate ? a.endDate.getTime() : Infinity;
+          const endB = b.endDate ? b.endDate.getTime() : Infinity;
+
+          if (endA !== endB) {
+            return endB - endA; // Current (Infinity) first, then newest endDate
+          }
+          return b.startDate.getTime() - a.startDate.getTime();
+        })
     : [];
   return (
     <div className="flex flex-col items-start gap-10 px-4 py-8 md:gap-16 lg:gap-20">
-      <section className="flex flex-col-reverse items-start justify-between gap-6 md:flex-row md:gap-8">
+      <section className="flex flex-col-reverse items-start justify-between gap-8 md:flex-row md:gap-8">
         <div className="flex flex-col gap-6 md:gap-8">
           <h1 className="font-heading text-4xl font-black tracking-tight text-balance md:text-5xl">
             About Me
@@ -57,7 +65,7 @@ export default async function AboutPage() {
             </p>
           </div>
         </div>
-        <Avatar className="size-48 border-4 border-primary">
+        <Avatar className="size-48 border-6 border-primary shadow">
           <AvatarImage
             src="/avatar.jpg"
             alt="Profile Picture"
@@ -71,7 +79,7 @@ export default async function AboutPage() {
       <section className="flex flex-col gap-6 md:gap-8">
         <Heading size="sub">Education</Heading>
 
-        <Card className="border">
+        <Card>
           <CardHeader className="relative flex flex-col">
             <div className="flex items-start gap-2">
               <Avatar className="size-12 border-2 border-muted">
@@ -188,7 +196,7 @@ export default async function AboutPage() {
 
         {sortedJobs.length !== 0
           ? sortedJobs.map((job, index) => (
-              <Card className="border" key={index}>
+              <Card key={index}>
                 <CardHeader className="relative flex flex-col">
                   <div className="flex items-start gap-2">
                     <Avatar className="size-12 border-2 border-muted">
@@ -250,7 +258,7 @@ export default async function AboutPage() {
       <section className="flex flex-col gap-6 md:gap-8">
         <Heading size="sub">Certifications</Heading>
 
-        <Card className="border">
+        <Card>
           <CardHeader className="relative flex flex-col">
             <div className="flex items-start gap-2">
               <Avatar className="size-12 border-2 border-muted">
@@ -305,7 +313,7 @@ export default async function AboutPage() {
           </CardFooter>
         </Card>
 
-        <Card className="border">
+        <Card>
           <CardHeader className="relative flex flex-col">
             <div className="flex items-start gap-2">
               <Avatar className="size-12 border-2 border-muted">

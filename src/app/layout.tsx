@@ -5,17 +5,19 @@ import { getCurrentUser } from '@/lib/auth/session';
 import { cn } from '@/lib/utils';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { Metadata } from 'next';
-import { Red_Hat_Display, Red_Hat_Text } from 'next/font/google';
+import { DM_Sans, JetBrains_Mono, Source_Code_Pro } from 'next/font/google';
 import './globals.css';
 
-const fontHeading = Red_Hat_Display({
+const jetbrainsMonoHeading = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-heading',
 });
 
-const fontSans = Red_Hat_Text({
+const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-sans' });
+
+const fontMono = Source_Code_Pro({
   subsets: ['latin'],
-  variable: '--font-sans',
+  variable: '--font-mono',
 });
 
 export const metadata: Metadata = {
@@ -79,8 +81,11 @@ export default async function RootLayout({
         'antialiased',
         'font-heading',
         'font-sans',
-        fontHeading.variable,
-        fontSans.variable
+        'font-mono',
+        fontMono.variable,
+        'font-sans',
+        dmSans.variable,
+        jetbrainsMonoHeading.variable
       )}
     >
       <body>

@@ -48,14 +48,13 @@ interface InteractiveResumeProps {
 
 const initialMessages: ChatMessage[] = [
   {
-    id: new Date().getTime().toString(),
+    id: 'initial-assistant-message',
     role: 'assistant',
     parts: [
       {
         type: 'text',
         text: "Hi there! I am an interactive resume assistant. I can help you answer questions about Colby's work experience, education, and how these skills translate to different roles. Ask a question to get started.",
       },
-      { type: 'data-timestamp', data: new Date().toISOString() },
     ],
   },
 ];
@@ -186,9 +185,9 @@ export default InteractiveResume;
 const MessageAnimated: React.FC<{ message: ChatMessage }> = ({ message }) => {
   const content =
     message.parts.find((part) => part.type === 'text')?.text ?? '';
-  const timestamp =
-    message.parts.find((part) => part.type === 'data-timestamp')?.data ??
-    new Date();
+  const timestamp = message.parts.find(
+    (part) => part.type === 'data-timestamp'
+  )?.data;
 
   if (message.role === 'assistant') {
     return (
@@ -209,9 +208,7 @@ const MessageAnimated: React.FC<{ message: ChatMessage }> = ({ message }) => {
             </ReactMarkdown>
           </div>
         )}
-        <span className="text-[10px] text-muted-foreground/60">
-          {timeSinceTimestamp(new Date(timestamp))}
-        </span>
+        <MessageTimestamp timestamp={timestamp} />
       </div>
     );
   }
@@ -222,10 +219,24 @@ const MessageAnimated: React.FC<{ message: ChatMessage }> = ({ message }) => {
         <div className="rounded-2xl rounded-tr-sm bg-primary px-4 py-2.5 text-sm text-primary-foreground">
           {content}
         </div>
-        <span className="text-[10px] text-muted-foreground/60">
-          {timeSinceTimestamp(new Date(timestamp))}
-        </span>
+        <MessageTimestamp timestamp={timestamp} />
       </div>
     </div>
+  );
+};
+
+const MessageTimestamp: React.FC<{ timestamp?: string }> = ({ timestamp }) => {
+  const [timeAgo, setTimeAgo] = React.useState('just now');
+
+  React.useEffect(() => {
+    // Relative time must be calculated after hydration using the browser's clock.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setTimeAgo(
+      timestamp ? timeSinceTimestamp(new Date(timestamp)) : 'just now'
+    );
+  }, [timestamp]);
+
+  return (
+    <span className="text-[10px] text-muted-foreground/60">{timeAgo}</span>
   );
 };
