@@ -39,14 +39,6 @@ import { Separator } from './ui/separator';
 function LinkList({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
 
-  const linkClasses = (path: string) => {
-    const baseClasses =
-      'text-base px-3 py-2 transition-colors duration-200 hover:text-foreground w-full block';
-    return pathname === path
-      ? `${baseClasses} text-foreground font-medium bg-muted`
-      : `${baseClasses} text-muted-foreground font-normal`;
-  };
-
   const links = [
     { href: '/', label: 'Home' },
     { href: '/about', label: 'About Me' },
@@ -55,6 +47,8 @@ function LinkList({ onNavigate }: { onNavigate?: () => void }) {
     { href: '/contact', label: 'Contact' },
   ];
 
+  const isCurrent = (href: string) => pathname === href;
+
   return (
     <>
       {links.map((link) => (
@@ -62,7 +56,13 @@ function LinkList({ onNavigate }: { onNavigate?: () => void }) {
           key={link.href}
           href={link.href}
           onClick={onNavigate}
-          className={cn(linkClasses(link.href), 'sm:w-auto sm:py-1.5')}
+          className={cn(
+            buttonVariants({
+              variant: isCurrent(link.href) ? 'secondary' : 'ghost',
+              className:
+                'justify-start' + (isCurrent(link.href) ? ' text-primary' : ''),
+            })
+          )}
         >
           {link.label}
         </Link>
@@ -81,10 +81,10 @@ export default function Navigation({
   return (
     <header className="bg-background">
       <div className="container mx-auto flex max-w-5xl gap-4 p-4">
-        <div className="mr-auto flex max-w-80 flex-1 flex-col">
+        <div className="mr-auto flex max-w-fit min-w-0 flex-1 flex-col">
           <Link
             href="/"
-            className="font-heading text-3xl font-medium tracking-tighter text-balance text-foreground transition-colors duration-200 hover:text-primary"
+            className="font-heading text-2xl font-semibold tracking-tight text-balance text-foreground transition-colors duration-200 hover:text-primary"
           >
             Colby Cooper
           </Link>

@@ -5,10 +5,10 @@ import { getCurrentUser } from '@/lib/auth/session';
 import { cn } from '@/lib/utils';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { Metadata } from 'next';
-import { DM_Sans, JetBrains_Mono, Source_Code_Pro } from 'next/font/google';
+import { DM_Sans, Public_Sans, Source_Code_Pro } from 'next/font/google';
 import './globals.css';
 
-const jetbrainsMonoHeading = JetBrains_Mono({
+const publicSansHeading = Public_Sans({
   subsets: ['latin'],
   variable: '--font-heading',
 });
@@ -80,12 +80,11 @@ export default async function RootLayout({
       className={cn(
         'antialiased',
         'font-heading',
-        'font-sans',
+        publicSansHeading.variable,
         'font-mono',
         fontMono.variable,
         'font-sans',
-        dmSans.variable,
-        jetbrainsMonoHeading.variable
+        dmSans.variable
       )}
     >
       <body>

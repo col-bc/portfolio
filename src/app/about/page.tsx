@@ -43,7 +43,7 @@ export default async function AboutPage() {
         })
     : [];
   return (
-    <div className="flex flex-col items-start gap-10 px-4 py-8 md:gap-16 lg:gap-20">
+    <div className="flex flex-col gap-16 px-4 py-6 sm:py-12 md:gap-20 md:pb-20 lg:gap-24 lg:pb-24">
       <section className="flex flex-col-reverse items-start justify-between gap-8 md:flex-row md:gap-8">
         <div className="flex flex-col gap-6 md:gap-8">
           <h1 className="font-heading text-4xl font-black tracking-tight text-balance md:text-5xl">
@@ -367,35 +367,20 @@ export default async function AboutPage() {
       </section>
 
       {/* Summary */}
-      <section className="flex flex-col gap-6 md:gap-8">
-        <Heading size="sub">Summary</Heading>
-        <p className="text-base leading-relaxed text-pretty text-foreground">
-          I am a dedicated and results-driven software engineer with a strong
-          foundation in full-stack development, cloud computing, and AI
-          integration. My passion for technology and continuous learning drives
-          me to stay updated with the latest industry trends and best practices.
-          I am committed to delivering high-quality solutions that meet the
-          needs of modern businesses and contribute to their success. With a
-          collaborative mindset and a focus on innovation, I strive to make a
-          positive impact in every project I undertake, ensuring that my work
-          not only meets but exceeds expectations.
-        </p>
-
-        <div className="w-full p-4 text-center">
-          <Link
-            href="/resume"
-            className={cn(
-              buttonVariants({
-                variant: 'secondary',
-                size: 'lg',
-                className: 'w-full max-w-xs! justify-center md:max-w-none',
-              })
-            )}
-          >
-            <TbFileText />
-            View My Resume
-          </Link>
-        </div>
+      <section className="flex w-full justify-center">
+        <Link
+          href="/resume"
+          className={cn(
+            buttonVariants({
+              variant: 'default',
+              size: 'lg',
+              className: 'w-full max-w-xs! justify-center md:max-w-none',
+            })
+          )}
+        >
+          <TbFileText />
+          View My Resume
+        </Link>
       </section>
     </div>
   );

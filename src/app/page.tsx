@@ -7,14 +7,13 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { getProjects } from '@/lib/project/projectDAL';
 import { cn } from '@/lib/utils';
-import { IconBrandGithub } from '@tabler/icons-react';
+import { IconBrandGithub, IconMailFast } from '@tabler/icons-react';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import {
   TbBriefcase,
   TbBrowser,
   TbFileText,
-  TbMessages,
   TbServer,
   TbTools,
 } from 'react-icons/tb';
@@ -228,8 +227,8 @@ export default async function Page() {
               })
             )}
           >
-            <TbMessages size={24} />
-            Get in Touch
+            <IconMailFast size={24} />
+            Contact Me
           </Link>
         </div>
       </section>
