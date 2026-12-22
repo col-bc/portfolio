@@ -59,8 +59,7 @@ function LinkList({ onNavigate }: { onNavigate?: () => void }) {
           className={cn(
             buttonVariants({
               variant: isCurrent(link.href) ? 'secondary' : 'ghost',
-              className:
-                'justify-start' + (isCurrent(link.href) ? ' text-primary' : ''),
+              className: 'justify-start',
             })
           )}
         >
@@ -79,8 +78,8 @@ export default function Navigation({
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="bg-background">
-      <div className="container mx-auto flex max-w-5xl gap-4 p-4">
+    <header className="space-y-3 bg-background p-4">
+      <div className="container mx-auto flex max-w-5xl gap-4">
         <div className="mr-auto flex max-w-fit min-w-0 flex-1 flex-col">
           <Link
             href="/"
@@ -119,8 +118,8 @@ export default function Navigation({
         </div>
       </div>
 
-      <div className="w-full bg-muted/50">
-        <nav className="container mx-auto flex max-w-5xl items-center justify-between px-4 py-2">
+      <div className="container mx-auto w-full max-w-5xl">
+        <nav className="flex items-center justify-between rounded-lg border border-border p-2.5 px-4 shadow-sm">
           {/* Desktop Links */}
           <div className="hidden flex-1 gap-2 sm:flex">
             <LinkList />

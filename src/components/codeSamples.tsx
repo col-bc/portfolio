@@ -70,15 +70,11 @@ function CodeSamples() {
     >
       <TabsList
         variant="default"
-        className="h-auto max-w-full justify-start overflow-x-auto overflow-y-hidden rounded-none"
+        className="no-scrollbar h-auto max-w-full scroll-fade-x justify-start overflow-x-auto overflow-y-hidden bg-scroll"
       >
         {Object.entries(codeSampleContent).map(
           ([key, sample]: [string, CodeSample]) => (
-            <TabsTrigger
-              key={key}
-              value={key}
-              className="rounded-none! px-6 py-1.5!"
-            >
+            <TabsTrigger key={key} value={key}>
               <span className="relative z-10">{sample.title}</span>
             </TabsTrigger>
           )
