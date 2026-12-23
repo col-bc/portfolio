@@ -5,15 +5,15 @@ import { getCurrentUser } from '@/lib/auth/session';
 import { cn } from '@/lib/utils';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { Metadata } from 'next';
-import { DM_Sans, Public_Sans, Source_Code_Pro } from 'next/font/google';
+import { DM_Sans, Schibsted_Grotesk, Source_Code_Pro } from 'next/font/google';
 import './globals.css';
 
-const publicSansHeading = Public_Sans({
+const fontHeading = Schibsted_Grotesk({
   subsets: ['latin'],
   variable: '--font-heading',
 });
 
-const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-sans' });
+const fontBody = DM_Sans({ subsets: ['latin'], variable: '--font-sans' });
 
 const fontMono = Source_Code_Pro({
   subsets: ['latin'],
@@ -80,11 +80,11 @@ export default async function RootLayout({
       className={cn(
         'antialiased',
         'font-heading',
-        publicSansHeading.variable,
+        fontHeading.variable,
         'font-mono',
         fontMono.variable,
         'font-sans',
-        dmSans.variable
+        fontBody.variable
       )}
     >
       <body>

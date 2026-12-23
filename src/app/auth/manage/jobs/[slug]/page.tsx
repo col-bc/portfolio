@@ -1,5 +1,4 @@
 import JobForm from '@/components/forms/jobForm';
-import { Heading } from '@/components/ui/heading';
 import { getJobById } from '@/lib/job/jobDAL';
 import { notFound } from 'next/navigation';
 
@@ -19,9 +18,9 @@ export default async function ManageJobDetail({
 
   return (
     <div className="flex w-full flex-col gap-8 md:gap-12 lg:gap-16">
-      <Heading>
+      <h1 className="font-heading text-3xl font-black tracking-tight text-balance sm:text-4xl">
         {job.title} at {job.company}
-      </Heading>
+      </h1>
       <JobForm job={job} />
     </div>
   );

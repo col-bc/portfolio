@@ -83,7 +83,7 @@ export default function Navigation({
         <div className="mr-auto flex max-w-fit min-w-0 flex-1 flex-col">
           <Link
             href="/"
-            className="font-heading text-2xl font-semibold tracking-tight text-balance text-foreground transition-colors duration-200 hover:text-primary"
+            className="font-heading text-2xl font-thin tracking-normal text-balance text-foreground transition-colors duration-200 hover:text-primary"
           >
             Colby Cooper
           </Link>

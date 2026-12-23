@@ -8,9 +8,11 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicy() {
   return (
-    <section className="flex flex-col gap-6 px-4 py-12 md:gap-8">
+    <section className="flex flex-col gap-6 px-4 py-12 md:gap-8 lg:gap-10">
       <div className="space-y-4 border-b-4 border-b-muted pb-4">
-        <Heading>Privacy Policy</Heading>
+        <h1 className="font-heading text-3xl font-black tracking-tight text-balance sm:text-4xl">
+          Privacy Policy
+        </h1>
         <p className="leading-relaxed text-pretty text-foreground">
           <strong className="font-bold">Effective Date:</strong> August 13, 2026
         </p>

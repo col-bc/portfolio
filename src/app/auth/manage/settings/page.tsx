@@ -3,7 +3,6 @@ import { DataTable } from '@/components/data-table';
 import ChangePasswordForm from '@/components/forms/changePasswordForm';
 import TwoFactorForm from '@/components/forms/twoFactorForm';
 import { columns } from '@/components/loginTable/login-datatable-columns';
-import { Heading } from '@/components/ui/heading';
 import { getApiKeys } from '@/lib/api/apiDAL';
 import { getAuthAttemptsForUser } from '@/lib/auth/authAttemptDal';
 import { getCurrentUser } from '@/lib/auth/session';
@@ -23,7 +22,9 @@ export default async function SecurityPage() {
 
   return (
     <div className="flex w-full flex-col gap-8 md:gap-12 lg:gap-16">
-      <Heading>Security Settings</Heading>
+      <h1 className="font-heading text-3xl font-black tracking-tight text-balance sm:text-4xl">
+        Security Settings
+      </h1>
 
       <div className="flex w-full flex-col gap-8">
         <nav className="w-full max-w-2xs">
@@ -67,17 +68,23 @@ export default async function SecurityPage() {
         </nav>
 
         <div className="space-y-4" id="authentication">
-          <Heading size="sub">Authentication</Heading>
+          <h2 className="font-heading text-2xl font-black tracking-tight text-balance sm:text-3xl">
+            Authentication
+          </h2>
           <ChangePasswordForm />
         </div>
 
         <div className="space-y-4" id="two-step-verification">
-          <Heading size="subSub">2-Step Verification</Heading>
+          <h2 className="font-heading text-2xl font-black tracking-tight text-balance sm:text-3xl">
+            2-Step Verification
+          </h2>
           <TwoFactorForm user={user!} setupData={totpSetupData} />
         </div>
 
         <div className="space-y-4" id="api-keys">
-          <Heading size="sub">API Keys</Heading>
+          <h2 className="font-heading text-2xl font-black tracking-tight text-balance sm:text-3xl">
+            API Keys
+          </h2>
           <ApiKeyWrapper
             keys={keyData.map((key) => {
               const keyUser = { ...key.user, apikeys: [], loginAttempts: [] };
@@ -95,7 +102,9 @@ export default async function SecurityPage() {
         </div>
 
         <div className="space-y-4" id="login-activity">
-          <Heading size="sub">Login Activity</Heading>
+          <h2 className="font-heading text-2xl font-black tracking-tight text-balance sm:text-3xl">
+            Login Activity
+          </h2>
           <DataTable
             columns={columns}
             data={loginAttempts as never}

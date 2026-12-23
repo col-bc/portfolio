@@ -2,7 +2,6 @@ import { DataTable } from '@/components/data-table';
 import { leadColumns } from '@/components/leadTable/lead-datatable-columns';
 import LogoutButton from '@/components/logoutButton';
 import { Button } from '@/components/ui/button';
-import { Heading } from '@/components/ui/heading';
 import { getCurrentUser } from '@/lib/auth/session';
 import { getJobs } from '@/lib/job/jobDAL';
 import { getLeads } from '@/lib/lead/leadDAL';
@@ -35,7 +34,9 @@ export default async function ManagePage() {
       <div className="flex flex-col gap-4">
         <div className="flex items-center justify-between gap-4">
           <div className="">
-            <Heading>Welcome back</Heading>
+            <h1 className="font-heading text-3xl font-black tracking-tight text-balance sm:text-4xl">
+              Welcome back
+            </h1>
             <p className="text-sm text-muted-foreground">{user.username}</p>
           </div>
           <LogoutButton />

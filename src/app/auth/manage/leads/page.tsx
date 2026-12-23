@@ -1,7 +1,6 @@
 import { DataTable } from '@/components/data-table';
 import { leadColumns } from '@/components/leadTable/lead-datatable-columns';
 import { buttonVariants } from '@/components/ui/button';
-import { Heading } from '@/components/ui/heading';
 import { getLeads } from '@/lib/lead/leadDAL';
 import { Metadata } from 'next';
 import Link from 'next/link';
@@ -18,7 +17,9 @@ export default async function LeadsPage() {
     <React.Fragment>
       <div className="flex w-full flex-col gap-8 md:gap-12 lg:gap-16">
         <div className="flex w-full flex-col justify-between gap-4 md:flex-row md:items-center">
-          <Heading>Manage Leads</Heading>
+          <h1 className="font-heading text-3xl font-black tracking-tight text-balance sm:text-4xl">
+            Manage Leads
+          </h1>
           <Link
             href="/auth/manage/leads/new"
             className={buttonVariants({ size: 'lg', className: 'shadow' })}

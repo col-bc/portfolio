@@ -30,7 +30,6 @@ import {
   DropdownMenuPortal,
   DropdownMenuTrigger,
 } from './ui/dropdown-menu';
-import { Heading } from './ui/heading';
 import { InputGroup, InputGroupAddon, InputGroupInput } from './ui/input-group';
 import { Label } from './ui/label';
 import {
@@ -96,7 +95,9 @@ export default function LeadDisplay({ lead }: { lead: Models.public_Lead }) {
   return (
     <div className="flex w-full flex-col gap-8 md:gap-12 lg:gap-16">
       <div className="flex flex-col">
-        <Heading>{lead.name}</Heading>
+        <h1 className="font-heading text-3xl font-black tracking-tight text-balance sm:text-4xl">
+          {lead.name}
+        </h1>
         <p className="text-muted-foreground">
           Received on {lead.createdAt.toLocaleDateString()} at{' '}
           {lead.createdAt.toLocaleTimeString()}.

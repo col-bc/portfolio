@@ -10,20 +10,21 @@ import {
   EmptyTitle,
 } from '@/components/ui/empty';
 import { Heading } from '@/components/ui/heading';
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemMedia,
+  ItemTitle,
+} from '@/components/ui/item';
 import { getJobs } from '@/lib/job/jobDAL';
 import { formatDate } from '@/lib/util/formats';
 import { Models } from '@/prisma/contract';
 import { cn } from 'cn';
 import { Metadata } from 'next';
 import Link from 'next/link';
-import {
-  TbBriefcase,
-  TbBuildingSkyscraper,
-  TbCalendar,
-  TbEyeOff,
-  TbMapPin,
-  TbPlus,
-} from 'react-icons/tb';
+import { TbBriefcase, TbPlus } from 'react-icons/tb';
 
 export const metadata: Metadata = {
   title: 'Manage Jobs',
@@ -47,7 +48,9 @@ export default async function ManageJobsPage() {
   return (
     <div className="flex w-full flex-col gap-8 md:gap-12 lg:gap-16">
       <div className="flex w-full justify-between gap-4">
-        <Heading>Manage Jobs</Heading>
+        <h1 className="font-heading text-3xl font-black tracking-tight text-balance sm:text-4xl">
+          Manage Jobs
+        </h1>
         <Link
           href="/auth/manage/jobs/new"
           className={buttonVariants({ size: 'lg', className: 'w-auto shadow' })}
@@ -102,7 +105,7 @@ export default async function ManageJobsPage() {
                 {sortedJobs.length}
               </Badge>
             </div>
-            <div className="flex w-full flex-col">
+            <div className="flex w-full flex-col gap-4 md:gap-6">
               {sortedJobs.map((job, idx) => (
                 <JobItem
                   key={job.id}
@@ -118,19 +121,17 @@ export default async function ManageJobsPage() {
   );
 }
 
-function JobItem({ job, last }: { job: Models.public_Job; last: boolean }) {
+function JobItem({ job }: { job: Models.public_Job; last: boolean }) {
   return (
-    <Link
-      href={`/auth/manage/jobs/${job.id}`}
-      className="flex flex-col gap-2 transition-all hover:bg-muted/20"
+    <Item
+      variant="outline"
+      className={cn(
+        'relative shadow-xs hover:bg-muted/20',
+        !job.visible && 'opacity-50'
+      )}
     >
-      <div
-        className={cn(
-          'flex w-full flex-col justify-between gap-1 p-4 md:flex-row md:items-center',
-          !last && 'border-b border-border'
-        )}
-      >
-        <Avatar className="mr-4 h-12 w-12 border-2 border-muted">
+      <ItemMedia variant="image">
+        <Avatar className="h-12 w-12 border-2 border-muted">
           <AvatarImage
             className="rounded-full object-cover"
             src={job.imageUrl || '/default-job-image.png'}
@@ -144,34 +145,21 @@ function JobItem({ job, last }: { job: Models.public_Job; last: boolean }) {
               .toUpperCase()}
           </AvatarFallback>
         </Avatar>
-        <div className="flex flex-1 flex-col gap-1">
-          <h2 className="text-lg leading-snug font-semibold">{job.title}</h2>
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <div className="flex items-center gap-1">
-              <TbBuildingSkyscraper className="h-4 w-4" />
-              {job.company}
-            </div>
-            <span className="text-xs text-muted-foreground">•</span>
-            <div className="flex items-center gap-1">
-              <TbMapPin className="h-4 w-4" />
-              {job.location}
-            </div>
-          </div>
-        </div>
-        <div className="flex flex-col justify-end gap-1 self-start md:items-end">
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <TbCalendar />
-            {formatDate(job.startDate)} -{' '}
-            {job.endDate ? formatDate(job.endDate) : 'Present'}
-          </div>
-          {!job.visible && (
-            <Badge variant="outline">
-              <TbEyeOff className="h-4 w-4" />
-              Hidden
-            </Badge>
-          )}
-        </div>
-      </div>
-    </Link>
+      </ItemMedia>
+      <ItemContent>
+        <ItemTitle>{job.title}</ItemTitle>
+        <ItemDescription>{job.company}</ItemDescription>
+      </ItemContent>
+      <ItemActions>
+        <span className="text-sm text-muted-foreground">
+          {job.startDate ? formatDate(job.startDate) : 'N/A'} -{' '}
+          {job.endDate ? formatDate(job.endDate) : 'Present'}
+        </span>
+      </ItemActions>
+      <Link
+        href={`/auth/manage/jobs/${job.id}`}
+        className="absolute inset-0 z-20"
+      />
+    </Item>
   );
 }

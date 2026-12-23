@@ -16,7 +16,9 @@ export default async function ProjectsPage() {
   return (
     <div className="flex w-full flex-col gap-8 md:gap-12 lg:gap-16">
       <div className="flex w-full flex-col justify-between gap-4 md:flex-row md:items-center">
-        <Heading>Manage Projects</Heading>
+        <h1 className="font-heading text-3xl font-black tracking-tight text-balance sm:text-4xl">
+          Manage Projects
+        </h1>
         <Link
           href="/auth/manage/projects/new"
           className={buttonVariants({ size: 'lg', className: 'shadow' })}
@@ -38,11 +40,7 @@ export default async function ProjectsPage() {
           </div>
         ) : (
           projects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              showActions
-            />
+            <ProjectCard key={project.id} project={project} showActions />
           ))
         )}
       </div>

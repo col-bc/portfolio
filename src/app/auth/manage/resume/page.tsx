@@ -15,7 +15,9 @@ export default async function ResumePage() {
   return (
     <div className="flex w-full flex-col gap-8 md:gap-12 lg:gap-16">
       <div className="flex w-full justify-between gap-4">
-        <Heading>Manage Resume</Heading>
+        <h1 className="font-heading text-3xl font-black tracking-tight text-balance sm:text-4xl">
+          Manage Resume
+        </h1>
         <Link
           href="/auth/manage/resume/change"
           className={buttonVariants({ size: 'lg', className: 'w-auto shadow' })}

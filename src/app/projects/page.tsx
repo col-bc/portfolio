@@ -16,7 +16,7 @@ export default async function ProjectsPage() {
   return (
     <section className="flex flex-col gap-16 px-4 py-6 sm:py-12 md:gap-20 md:pb-20 lg:gap-24 lg:pb-24">
       <div className="flex flex-col gap-6 md:gap-8">
-        <h1 className="font-heading text-4xl font-black tracking-tight text-balance md:text-5xl">
+        <h1 className="font-heading text-3xl font-black tracking-tight text-balance sm:text-4xl">
           Projects
         </h1>
         <div className="flex flex-col gap-4">

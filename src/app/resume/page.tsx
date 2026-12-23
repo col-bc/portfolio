@@ -19,7 +19,7 @@ export default async function ResumePage() {
   return (
     <section className="flex flex-col gap-16 px-4 py-6 sm:py-12 md:gap-20 md:pb-20 lg:gap-24 lg:pb-24">
       <div className="flex flex-col gap-6 md:gap-8">
-        <h1 className="font-heading text-4xl font-black tracking-tight text-balance md:text-5xl">
+        <h1 className="font-heading text-3xl font-black tracking-tight text-balance sm:text-4xl">
           Resume
         </h1>
         <div className="flex flex-col gap-4">
@@ -30,7 +30,7 @@ export default async function ResumePage() {
           </p>
         </div>
       </div>
-      <div className="mt-4 flex flex-col gap-8 md:flex-row lg:items-start lg:gap-12">
+      <div className="flex flex-col gap-8 md:flex-row lg:items-start lg:gap-12">
         <div className="flex w-full min-w-0 flex-col gap-3 md:w-1/2 lg:w-3/5">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-semibold tracking-wider text-muted-foreground uppercase">
